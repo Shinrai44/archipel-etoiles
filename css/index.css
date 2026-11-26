@@ -1,0 +1,883 @@
+/* --- 1. IMPORTS & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root {
+    /* Ta Palette Personnalisée */
+    --fondation: #264653;   /* Bleu Pétrole (Textes, Titres, Footer) */
+    --fondation-clair: #2A9D8F; /* Bleu Turquoise Clair (Liens, Hover) */
+    --secondaire: #F4A261;  /* Orange Sable */
+    --alternative: #F4E1D2; /* Beige Rosé */
+    --acccent: #BC4749;     /* Rouge Terre (Boutons, Actions) */
+    --magie: #E9C46A;       /* Jaune Moutarde (Lumière, Étoiles) */
+    
+    /* Variables Fontes */
+    --font-titre: 'Lora', serif;
+    --font-corps: 'Nunito', sans-serif;
+    
+    /* Fond de page neutre pour le dégradé */
+    --bg-start: #fdfbf7;
+    --bg-end: #e8dcc8;
+}
+
+/* --- 2. RESET & BASES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* LE FIX DU MENU : Décale le scroll pour ne pas cacher les titres */
+    scroll-padding-top: 100px; 
+}
+
+body {
+    font-family: var(--font-corps);
+    color: #333;
+    line-height: 1.6;
+    /* Dégradé subtil pour faire ressortir l'effet de verre (Glowmorphism) */
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    background-attachment: fixed;
+ }
+body.no-scroll {
+    overflow: hidden; /* Empêche le scroll quand le loader est actif */
+    height: 100vh;
+}
+
+
+/* --- 3. TYPOGRAPHIE --- */
+h1, h2, h3 {
+    font-family: var(--font-titre);
+    color: var(--fondation);
+    margin-bottom: 15px;
+}
+
+h2 {
+    border-bottom: 3px solid var(--magie);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-top: 10px;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+/* --- 4. HEADER & NAVIGATION --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--fondation);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 0 20px;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--magie);
+    font-weight: bold;
+    font-family: var(--font-titre);
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--alternative);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: var(--magie);
+    border-bottom-color: var(--magie);
+}
+
+/* Burger Menu (Mobile) */
+.burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--alternative);
+    font-size: 2rem;
+    cursor: pointer;
+
+}
+
+/* --- 5. BANDEROLE (HERO IMAGE) --- */
+.banderole {
+    position: relative;
+    height: 60vh;
+    width: 100%;
+    max-width: 1200px; /* Limite la largeur */
+    margin: 0 auto 50px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 0 30px 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.banderole img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.banderole-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    background: rgba(38, 70, 83, 0.85); /* Fond sombre transparent */
+    padding: 40px;
+    border-radius: 15px;
+    color: var(--alternative);
+    max-width: 600px;
+    margin: 0 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+.banderole-content h1 {
+    color: var(--magie);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* --- 6. SECTIONS (STYLE GLOWMORPHISM) --- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+section {
+    width: 90%;
+    margin-bottom: 50px;
+    padding: 40px;
+    
+    /* EFFET VERRE GIVRÉ & LUEUR */
+    background: rgba(255, 255, 255, 0.75); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 25px;
+
+    /* Lueur jaune douce par défaut */
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.05), 
+        0 0 20px rgba(233, 196, 106, 0.3);
+
+    transition: all 0.4s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet au survol de la section */
+section:hover {
+    transform: translateY(-5px);
+    border-color: var(--magie);
+    /* Lueur plus intense et chaude */
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.1),
+        0 0 30px rgba(233, 196, 106, 0.6), 
+        0 0 10px var(--acccent);
+}
+
+/* Petit reflet brillant en haut */
+section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+}
+
+/* --- 7. ELEMENTS INTERNES --- */
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    background-color: var(--acccent);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(188, 71, 73, 0.4);
+}
+
+.btn:hover {
+    background-color: #a03a3c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(188, 71, 73, 0.6);
+}
+
+/* Styles Bouton Downloading */
+/* --- MODALE DOCUMENTS (Version Pro) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10000 !important;
+    background: rgba(38, 70, 83, 0.8); /* Fond sombre bleuté */
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-box {
+    background: var(--bg-page);
+    width: 90%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
+    transform: translateY(0) scale(1);
+    transition: transform 0.4s ease;
+}
+
+.modal-overlay.hidden .modal-box {
+    transform: translateY(20px) scale(0.95);
+}
+
+/* Header de la modale */
+.modal-header { text-align: center; margin-bottom: 30px; }
+.modal-header h3 { 
+    font-size: 1.5rem; 
+    color: var(--fondation-clair); 
+    margin-bottom: 10px; 
+    text-shadow: 
+        -2px -2px 0 var(--fondation),
+         2px -2px 0 var(--fondation),
+        -2px  2px 0 var(--fondation),
+         2px  2px 0 var(--fondation);
+}
+.modal-header p { font-size: 0.9rem; color: #ffffff; margin: 0; }
+
+/* Bouton fermer */
+.close-modal {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: #f0f0f0;
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    color: #333;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.close-modal:hover { background: var(--acccent); color: white; transform: rotate(90deg); }
+
+/* --- CARTES FICHIERS --- */
+.file-list { display: flex; flex-direction: column; gap: 15px; }
+
+.file-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet Hover sur la carte */
+.file-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--magie);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* L'icône à gauche (Cercle coloré) */
+.icon-wrapper {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+.icon-wrapper svg { width: 24px; height: 24px; }
+
+/* Couleurs spécifiques par icône */
+.icon-wrapper.bag { background: rgba(38, 70, 83, 0.1); color: var(--fondation); }
+.icon-wrapper.health { background: rgba(188, 71, 73, 0.1); color: var(--acccent); }
+.icon-wrapper.sign { background: rgba(233, 196, 106, 0.2); color: #b58900; }
+
+/* Infos texte */
+.file-info { flex: 1; }
+.file-info h4 { margin: 0; font-size: 1rem; color: var(--fondation); font-family: var(--font-corps); font-weight: bold; }
+.file-info span { font-size: 0.8rem; color: #888; display: block; margin-top: 2px; }
+
+/* Bouton de téléchargement (Flèche) */
+.download-action {
+    color: #ccc;
+    transition: 0.3s;
+}
+.file-card:hover .download-action {
+    color: var(--fondation);
+    transform: translateY(3px); /* Petite animation vers le bas */
+}
+
+/* --- MODE NUIT --- */
+body.dark-mode .modal-box {
+    background: #1a2e38;
+    border-color: rgba(255,255,255,0.1);
+}
+body.dark-mode .modal-header h3 { color: var(--magie); }
+body.dark-mode .modal-header p { color: #aaa; }
+body.dark-mode .close-modal { background: rgba(255,255,255,0.1); color: white; }
+body.dark-mode .close-modal:hover { background: var(--acccent); }
+
+body.dark-mode .file-card {
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.05);
+}
+body.dark-mode .file-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--magie);
+}
+body.dark-mode .file-info h4 { color: #eee; }
+body.dark-mode .file-info span { color: #888; }
+
+/* Timeline (Programme) */
+.timeline li {
+    margin-bottom: 20px;
+    padding-left: 20px;
+    border-left: 4px solid var(--secondaire);
+    position: relative;
+}
+.timeline .date {
+    display: inline-block;
+    background: var(--fondation);
+    color: var(--magie);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+/* Grilles (Cartes Activités / Features) */
+.features-grid, .activity-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Cartes individuelles (pour ressortir sur le verre) */
+.card, .feature-item {
+    background: rgba(255, 255, 255, 0.85) !important;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(233, 196, 106, 0.3);
+}
+
+/* --- 8. SECTION MAPS (Carte Google) --- */
+.map-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.google-map {
+    flex: 2;
+    min-width: 300px;
+}
+
+.google-map iframe {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.map-info {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.9) !important;
+    padding: 25px;
+    border-radius: 15px;
+    border-top: 4px solid var(--magie);
+}
+
+.map-info ul li {
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 8px;
+}
+.map-info strong { color: var(--acccent); }
+
+/* --- 9. FOOTER --- */
+footer {
+    background-color: var(--fondation);
+    color: var(--alternative);
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: auto;
+    transition: background-color 0.4s ease;
+}
+
+/* --- 10. RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .burger-menu { display: block; }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px; left: 0; width: 100%;
+        background-color: var(--fondation);
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+        gap: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .nav-links.active { display: flex; }
+    
+    .banderole { height: 50vh; border-radius: 0 0 20px 20px;}
+    .banderole-content h1 { font-size: 1.8rem; }
+    
+    section { width: 95%; padding: 25px; }
+    
+    .map-wrapper { flex-direction: column; }
+    .google-map iframe { height: 250px; }
+}
+
+/* --- 🌗 MODE NUIT (DARK MODE) --- */
+
+/* Le bouton de changement de thème */
+.theme-btn {
+    background: none;
+    border: 2px solid var(--alternative);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: 0.3s;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+.theme-btn:hover { background: var(--magie); border-color: var(--magie); }
+
+/* --- QUAND LE MODE NUIT EST ACTIVÉ --- */
+body.dark-mode {
+    /* Fond : Nuit étoilée profonde (Bleu pétrole très sombre vers noir) */
+    background: radial-gradient(circle at 50% 0%, #1d313a 0%, #05080a 100%);
+    color: #e0e0e0; /* Texte clair */
+}
+
+/* Ajustement des titres en mode nuit */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3 {
+    color: var(--magie); /* Les titres deviennent lumineux (Jaune) */
+}
+
+body.dark-mode strong {
+    color: var(--acccent); /* Mots importants en rouge/orange */
+}
+
+/* --- LE GLOWMORPHISM VERSION NUIT --- */
+body.dark-mode section {
+    /* Verre sombre : Noir semi-transparent */
+    background: rgba(20, 30, 40, 0.6);
+    
+    /* Bordure lumineuse très fine */
+    border: 1px solid rgba(233, 196, 106, 0.15);
+    
+    /* LA LUEUR (GLOW) : C'est ici que ça claque ! */
+    box-shadow: 
+        0 0 20px rgba(0, 0, 0, 0.5), /* Ombre noire pour la profondeur */
+        0 0 15px rgba(233, 196, 106, 0.1); /* Halo jaune subtil */
+}
+
+/* Au survol en mode nuit : Effet NÉON */
+body.dark-mode section:hover {
+    border-color: var(--magie);
+    box-shadow: 
+        0 0 50px rgba(233, 196, 106, 0.3), /* Grand halo jaune */
+        0 0 15px var(--magie),             /* Cœur lumineux */
+        inset 0 0 20px rgba(233, 196, 106, 0.05); /* Lumière intérieure */
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Ajustement des cartes intérieures (Programme, etc) */
+body.dark-mode .card, 
+body.dark-mode .feature-item, 
+body.dark-mode .map-info {
+    background: rgba(255, 255, 255, 0.05) !important; /* Très transparent */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ddd;
+}
+
+body.dark-mode .map-info {
+    border-top: 4px solid var(--magie);
+}
+/* --- HEADER & NAV EN MODE NUIT --- */
+body.dark-mode header {
+    /* On remplace le Bleu Pétrole par un Noir/Bleu Nuit profond et transparent */
+    background-color: rgba(5, 8, 10, 0.95);
+    
+    /* Une petite bordure lumineuse dorée en bas pour rappeler le glow */
+    border-bottom: 1px solid rgba(233, 196, 106, 0.2);
+    
+    /* Ombre portée plus forte */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+}
+
+/* On s'assure que le menu burger reste visible */
+body.dark-mode .burger-menu {
+    color: var(--magie); /* Le burger devient jaune doré */
+}
+
+/* Le menu mobile (qui s'ouvre) doit aussi être sombre */
+body.dark-mode .nav-links {
+    background-color: #05080a;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.9);
+}
+
+/* --- FOOTER EN MODE NUIT --- */
+body.dark-mode footer {
+    /* Fond très sombre pour se fondre avec le dégradé du body */
+    background-color: #020304;
+    
+    /* Petite ligne de séparation brillante en haut */
+    border-top: 1px solid rgba(233, 196, 106, 0.1);
+    
+    /* Texte un peu plus gris pour ne pas agresser les yeux */
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- PETITS DÉTAILS EN PLUS --- */
+/* Les liens du menu deviennent dorés au survol en mode nuit */
+body.dark-mode .nav-links a:hover {
+    color: var(--magie);
+    text-shadow: 0 0 10px rgba(233, 196, 106, 0.6); /* Petit effet néon sur le texte */
+}
+
+
+/* --- STYLE DU PROGRAMME (ONGLETS) --- */
+
+/* Conteneur des boutons */
+.tabs-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+/* Les Boutons (Onglets) */
+.tab-btn {
+    background-color: transparent;
+    border: 2px solid var(--fondation);
+    color: var(--fondation);
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: var(--font-corps);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Style du bouton actif */
+.tab-btn.active, .tab-btn:hover {
+    background-color: var(--fondation);
+    color: var(--magie);
+    border-color: var(--magie);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* En mode Nuit : Adaptation des boutons */
+body.dark-mode .tab-btn {
+    border-color: var(--magie);
+    color: var(--alternative);
+}
+body.dark-mode .tab-btn.active {
+    background-color: var(--magie);
+    color: var(--fondation);
+}
+
+/* --- LISTE DES HORAIRES --- */
+.day-panel {
+    display: none; /* Caché par défaut */
+    animation: fadeIn 0.5s ease;
+}
+
+.day-panel.active {
+    display: block; /* Affiché si actif */
+}
+
+.schedule-list li {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+body.dark-mode .schedule-list li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.schedule-list .time {
+    background-color: var(--secondaire);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-right: 15px;
+    min-width: 70px; /* Pour aligner le texte */
+    text-align: center;
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ANIMATION TÉLÉCHARGEMENT --- */
+
+/* 1. La définition du mouvement (La flèche tombe et revient par le haut) */
+@keyframes downloadDrop {
+    0% {
+        transform: translateY(3px); /* Position de départ (légèrement en bas à cause du hover) */
+        opacity: 1;
+    }
+    30% {
+        transform: translateY(20px); /* Elle tombe */
+        opacity: 0; /* Et disparaît */
+    }
+    31% {
+        transform: translateY(-20px); /* Elle se téléporte en haut instantanément */
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0); /* Elle revient à sa place initiale */
+        opacity: 1;
+    }
+}
+
+/* 2. La classe déclencheur (ajoutée via JS) */
+/* Quand la carte a la classe '.is-downloading', on anime l'icône SVG à l'intérieur */
+.file-card.is-downloading .download-action svg {
+    animation: downloadDrop 0.8s ease forwards;
+    color: var(--acccent); /* Change la couleur en rouge pendant l'anim */
+}
+
+/* Mode nuit : couleur différente pendant l'anim */
+body.dark-mode .file-card.is-downloading .download-action svg {
+    color: var(--magie); /* Jaune doré la nuit */
+}
+
+/* --- BOUTON TÉLÉCHARGEMENT PREMIUM --- */
+
+/* Style de base du bouton */
+.btn-glow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Espace entre icône et texte */
+    
+    /* Dégradé dynamique (Rouge Terre -> Orange Brûlé) */
+    background: linear-gradient(135deg, var(--acccent) 0%, #d65a5c 100%);
+    color: white;
+    
+    font-family: var(--font-corps);
+    font-weight: 800; /* Texte bien gras */
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    
+    padding: 16px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    overflow: hidden; /* Pour contenir l'effet de brillance */
+    
+    /* Ombre portée colorée (Glow initial) */
+    box-shadow: 0 4px 15px rgba(188, 71, 73, 0.4);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* L'icône SVG à l'intérieur */
+.btn-glow svg {
+    transition: transform 0.3s ease;
+}
+
+/* --- EFFET AU SURVOL (HOVER) --- */
+.btn-glow:hover {
+    /* Le bouton monte */
+    transform: translateY(-4px) scale(1.02);
+    
+    /* Le dégradé change légèrement */
+    background: linear-gradient(135deg, #d65a5c 0%, var(--secondaire) 100%);
+    
+    /* GROSSE LUEUR MAGIQUE (Double ombre) */
+    box-shadow: 
+        0 10px 25px rgba(188, 71, 73, 0.6), /* Ombre rouge large */
+        0 0 15px var(--magie);             /* Halo doré autour */
+}
+
+.btn-glow:hover svg {
+    /* L'icône fait un petit bond */
+    transform: translateY(2px) scale(1.1);
+}
+
+/* --- EFFET DE BRILLANCE (SHINE) --- */
+/* Une barre de lumière qui traverse le bouton */
+.btn-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.btn-glow:hover::after {
+    left: 100%; /* La lumière traverse le bouton au survol */
+}
+
+/* --- EFFET CLIC (ACTIVE) --- */
+.btn-glow:active {
+    transform: translateY(1px); /* S'enfonce quand on clique */
+    box-shadow: 0 2px 10px rgba(188, 71, 73, 0.4);
+}
+
+/* --- ADAPTATION MODE NUIT --- */
+body.dark-mode .btn-glow {
+    /* Plus de contraste la nuit */
+    box-shadow: 0 0 20px rgba(188, 71, 73, 0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+body.dark-mode .btn-glow:hover {
+    box-shadow: 
+        0 0 30px rgba(188, 71, 73, 0.7),
+        0 0 10px var(--magie);
+}
+
+/* --- STYLES DU PRIX --- */
+
+/* 1. La Carte Prix dans la présentation */
+.feature-item.price-card {
+    border: 2px solid var(--magie); /* Bordure dorée */
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(233, 196, 106, 0.2) 100%);
+}
+
+.price-tag {
+    font-family: var(--font-titre);
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--fondation);
+    margin: 10px 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* 2. La Bannière Prix dans le contact */
+.price-banner {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--magie);
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 5px 15px rgba(233, 196, 106, 0.3);
+    animation: pulsePrice 3s infinite ease-in-out;
+}
+
+.price-banner .label {
+    font-size: 1.1rem;
+    color: var(--fondation);
+    margin-right: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-banner .amount {
+    font-family: var(--font-titre);
+    font-size: 1.8rem;
+    color: var(--acccent); /* Rouge terre pour ressortir */
+    font-weight: bold;
+}
+
+/* Petite animation douce pour attirer l'œil */
+@keyframes pulsePrice {
+    0% { transform: scale(1); box-shadow: 0 5px 15px rgba(233, 196, 106, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 5px 25px rgba(233, 196, 106, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 5px 15px rgba(233, 196, 106, 0.3); }
+}
+
+/* Mode Nuit */
+body.dark-mode .feature-item.price-card {
+    background: rgba(233, 196, 106, 0.1);
+}
+body.dark-mode .price-tag { color: var(--magie); }
+body.dark-mode .price-banner {
+    background: rgba(0,0,0,0.3);
+    border-color: var(--magie);
+}
+body.dark-mode .price-banner .label { color: #ddd; }
+body.dark-mode .price-banner .amount { color: var(--magie); }
+

@@ -1,0 +1,22 @@
+# Exclusions existantes conservees
+static-files
+test*
+
+# Systeme et editeurs
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+
+# Sauvegardes locales et archives
+*.bak
+*.old
+*-backup-*
+*.tar.gz
+*.zip
+
+# Dossiers temporaires
+tmp/
+temp/
