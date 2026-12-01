@@ -3,62 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="img/logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="img/logo.png">
-    <title>L'Archipel des Étoiles - Camp Scout 2025</title>
-    
+    <meta name="description" content="L'Archipel des Étoiles — Camp de Noël 2026 à M'Batto Bouaké. Cinq branches, cinq îles, une seule constellation. Découvrez le programme, les rituels et les informations pratiques.">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <title>L'Archipel des Étoiles - Camp Scout Noël 2026</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/loader.css">
-    <link rel="stylesheet" href="css/carousel.css">
-    
+
     <script src="js/main.js"></script>
 
-    <meta property="og:title" content="L'Archipel des Étoiles | Camp Scout Noël 2025" />
-    <meta property="og:description" content="Du 26 au 30 Décembre à Oghlwapo. Offrez à votre enfant une aventure inoubliable : nature, sécurité, autonomie et grands jeux. Découvrez le programme et inscrivez-vous !" />
-    <meta property="og:image" content="https://archipel-etoiles.onrender.com/img/logo.png" />
+    <meta property="og:title" content="L'Archipel des Étoiles | Camp Scout Noël 2026" />
+    <meta property="og:description" content="Du 26 au 29 décembre 2026 à M'Batto Bouaké. L'Archipel des Étoiles : cinq branches, cinq îles, une seule constellation. Découvrez le camp, les rituels et les informations pratiques." />
+    <meta property="og:image" content="https://archipel-etoiles.onrender.com/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://archipel-etoiles.onrender.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CI" />
+    <link rel="canonical" href="https://archipel-etoiles.onrender.com/">
 
 </head>
-<body class="scroll">
-    <!-- <div id="loader">
-        <div class="loader-content">
-            <div class="archipelago-wrapper">
-                <div class="main-star">★</div>
-                
-                <div class="orbit orbit-1">
-                    <div class="planet"></div>
-                </div>
-                <div class="orbit orbit-2">
-                    <div class="planet"></div>
-                </div>
-                <div class="orbit orbit-3">
-                    <div class="planet"></div>
-                </div>
-            </div>
-            <p class="loading-text">Cap sur Oghlwapo...</p>
-        </div>
-    </div> -->
-
+<body class="scroll dark-mode">
     <header>
         <div class="nav-container">
-            <div class="logo">BLACK STARFISH</div>
-            
-            <button class="burger-menu" aria-label="Ouvrir le menu">☰</button>
+            <div class="logo">
+                <img src="public/images/logo-black-starfish.png" alt="Logo Black StarFish" class="brand-logo">
+                <span>BLACK STARFISH</span>
+            </div>
+            <!-- <p class="brand-subtitle">ASCCI — Région d'Abidjan — District de BTS — Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II</p> -->
+
+            <button class="burger-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">☰</button>
 
             <nav>
-                <ul class="nav-links">
+                <ul class="nav-links" id="nav-links">
                     <li><a href="#" class="active">Accueil</a></li>
-                    <li><a href="#presentation">Présentation</a></li>
+                    <li><a href="#presentation">Le camp</a></li>
+                    <li><a href="#iles">Les îles</a></li>
                     <li><a href="#programme">Programme</a></li>
-                    <li><a href="#activity">Activités</a></li>
+                    <li><a href="#infos">Infos pratiques</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <button id="theme-toggle" class="theme-btn" aria-label="Changer le thème">🌙</button>
+                    <li><button id="theme-toggle" class="theme-btn" aria-label="Changer le thème">🌙</button></li>
                 </ul>
             </nav>
         </div>
@@ -66,265 +54,384 @@
 
     <main>
         <div class="banderole">
-            <img src="img/fivestar.png" alt="Camp Scout Oghlwapo">
+            <div class="hero-illustration" aria-hidden="true">
+                <img src="img/illustrations/hero-archipel.webp" alt="" width="1024" height="576" loading="eager" fetchpriority="high" onerror="this.parentElement.classList.add('is-missing')">
+            </div>
             <div class="banderole-content">
                 <h1>L'Archipel des Étoiles</h1>
-                <p>Camp de Noël 2025 • Oghlwapo (Alépé)</p>
-                <a href="#contact" class="btn btn-hero btn-glow">Rejoindre l'aventure</a>
-            </div>
-        </div>
-        <div class="container">
-            <div class="carousel">
-                <div class="carousel__track">
-                    <div class="carousel__item active"><img src="img/img1.jpg" alt="Image 1"></div>
-                    <div class="carousel__item"><img src="img/img2.jpg" alt="Image 2"></div>
-                    <div class="carousel__item"><img src="img/img3.jpg" alt="Image 3"></div>
-                    <div class="carousel__item"><img src="img/img4.jpg" alt="Image 4"></div>
-                    <div class="carousel__item"><img src="img/img5.jpg" alt="Image 5"></div>
-                    <div class="carousel__item"><img src="img/img6.jpg" alt="Image 6"></div>
-                </div>
-            </div>
-
-            <div class="carousel__buttons">
-                <button id="prev" class="carousel-button" aria-label="Image précédente">&#10094;</button>
-                <button id="next" class="carousel-button" aria-label="Image suivante">&#10095;</button>
+                <p>Camp de Noël 2026 • M'Batto Bouaké</p>
+                <p class="devise">« UN SEUL ARCHIPEL, UNE SEULE FAMILLE, MILLE ÉTOILES ! »</p>
+                <p class="hero-meta">Du 26 au 29 décembre 2026 • Jusqu'à 100 participants de 4 à 21 ans</p>
+                <a href="#presentation" class="btn btn-hero btn-glow">Découvrir le camp</a>
+                <a href="#documents" class="btn btn-hero">Documents utiles</a>
             </div>
         </div>
 
         <section id="presentation">
-            <h2>🌍 Cap sur Oghlwapo</h2>
-            <p>Bienvenue à bord de l'édition 2025. Cette année, nous mettons le cap sur la sous-préfecture d'Alépé, au cœur de la nature verdoyante d'<strong>Oghlwapo</strong>.</p>
-            <p>"L'Archipel des Étoiles" n'est pas qu'un simple séjour, c'est une école de vie à ciel ouvert. Durant 5 jours, loin des écrans et du stress scolaire, vos enfants vont apprendre à vivre ensemble, à se débrouiller par eux-mêmes et à renouer avec l'essentiel.</p>
-            
+            <h2><span aria-hidden="true">🌍</span> Le Port d'attache</h2>
+            <p>L'Archipel des Étoiles est l'univers du Camp de Noël 2026 de notre groupe scout. Pendant quatre jours, à M'Batto Bouaké, les cinq branches vivent une même expédition : chacune s'ancre dans son île-repère, puis toutes se retrouvent pour former une seule constellation tournée vers la Nativité.</p>
+            <p>Le Port d'attache est le lieu central du camp : c'est là que tout commence, que les branches se rassemblent, que la légende est lue et que la Grande Constellation naît. Au fil des jours, les scouts découvrent leurs talents, servent les autres et apprennent que la véritable lumière de Noël naît dans le cœur de celui qui choisit d'aimer et de servir.</p>
+            <p>Ce camp accueille jusqu'à 100 participants de 4 à 21 ans. Il conjugue aventure, fraternité, service, prière et célébration de Noël, dans le respect des règles d'encadrement, d'hygiène et de sécurité propres à chaque âge.</p>
+
+            <h3>La légende de l'Archipel (résumé)</h3>
+            <p>Il était une fois, au-delà des mers que l'on connaît, un archipel mystérieux où cinq îles vivaient au rythme du ciel. Chaque île abritait une lumière particulière. Avec le temps, chacun se replia sur lui-même et les étoiles perdirent leur éclat. À l'approche de Noël, une étoile plus brillante que toutes les autres, rappelant l'Étoile de Bethléem, lança un appel : l'archipel ne retrouverait sa clarté que si cinq équipages acceptaient de répondre ensemble et de réunir leurs lumières. Les cinq branches scoutes se rassemblèrent alors au Port d'attache pour donner naissance à la Grande Constellation, comprenant que la véritable lumière de Noël naît dans le cœur de chaque scout qui choisit d'aimer, de servir et d'illuminer le monde.</p>
+
             <div class="features-grid">
                 <div class="feature-item">
-                    <h3>🛡️ Sécurité Totale</h3>
-                    <p>Site clos, surveillé 24h/24, équipe formée et infirmerie sur place.</p>
+                    <h3><span aria-hidden="true">🛡️</span> Sécurité et encadrement</h3>
+                    <p>Activités et encadrement adaptés à chaque tranche d'âge, dans le respect des règles d'hygiène et de sécurité.</p>
                 </div>
                 <div class="feature-item">
-                    <h3>🌿 Cadre Exceptionnel</h3>
-                    <p>La forêt d'Oghlwapo : un terrain de jeu idéal pour s'émerveiller.</p>
+                    <h3><span aria-hidden="true">🌿</span> Cadre de vie</h3>
+                    <p>M'Batto Bouaké, un cadre propice à l'aventure, au recueillement et à la vie de groupe.</p>
                 </div>
-                <div class="feature-item price-card">
-                    <h3>💎 Contribution</h3>
-                    <p class="price-tag">13.500 FCFA</p>
-                    <p>Tout inclus : Transport, repas, hébergement et assurance.</p>
+                <div class="feature-item">
+                    <h3><span aria-hidden="true">💎</span> Participation</h3>
+                    <p>10 000 FCFA — Adhésion scout payée.<br>12 500 FCFA — Adhésion scout non payée.</p>
+                </div>
+                <div class="feature-item">
+                    <h3><span aria-hidden="true">🎒</span> Kit du campeur</h3>
+                    <p>Foulard du camp et diplôme de participation.</p>
                 </div>
             </div>
+
+            <p class="organizer">Camp organisé par l'ASCCI — Région d'Abidjan — District de BTS — Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II.</p>
         </section>
+
+        <section id="iles">
+            <h2><span aria-hidden="true">🏝️</span> Les cinq îles de l'Archipel</h2>
+            <p>Chaque branche s'ancre dans une île-repère. Les cinq îles vivent une même expédition collective, avec des activités adaptées aux âges, aux capacités et aux besoins pédagogiques. Les appellations officielles des branches restent prioritaires dans les documents administratifs.</p>
+
+            <div class="features-grid">
+                <div class="feature-item island-card island-aurore island-featured">
+                    <div class="island-illustration" aria-hidden="true">
+                        <img src="img/illustrations/ile-aurore.webp" alt="" width="1024" height="957" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+                    </div>
+                    <h3>Oisillons (4–7 ans) — Île de l'Aurore</h3>
+                    <p><em>« Nos premiers pas vers les étoiles ! »</em></p>
+                    <p><strong>Aurore :</strong> Je découvre la lumière.</p>
+                    <p>Les plus jeunes découvrent la joie, la confiance et la beauté du monde. Leur lumière s'éveille dans la curiosité et le jeu.</p>
+                </div>
+                <div class="feature-item island-card island-eclat">
+                    <div class="island-illustration" aria-hidden="true">
+                        <img src="img/illustrations/ile-eclat.webp" alt="" width="1024" height="1024" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+                    </div>
+                    <h3>Louveteaux (8–11 ans) — Île de l'Éclat</h3>
+                    <p><em>« Ensemble, faisons briller nos talents ! »</em></p>
+                    <p><strong>Éclat :</strong> J'apprends à briller avec les autres.</p>
+                    <p>Dans la fraternité et l'aventure, ils apprennent à mettre leurs talents au service du groupe.</p>
+                </div>
+                <div class="feature-item island-card island-vaillance">
+                    <div class="island-illustration" aria-hidden="true">
+                        <img src="img/illustrations/ile-vaillance.webp" alt="" width="1529" height="860" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+                    </div>
+                    <h3>Éclaireurs (12–14 ans) — Île de la Vaillance</h3>
+                    <p><em>« Osons aller plus loin ! »</em></p>
+                    <p><strong>Vaillance :</strong> J'apprends à me dépasser.</p>
+                    <p>Le courage, l'autonomie et l'esprit d'équipe les aident à dépasser leurs limites.</p>
+                </div>
+                <div class="feature-item island-card island-flambeau">
+                    <div class="island-illustration" aria-hidden="true">
+                        <img src="img/illustrations/ile-flambeau.webp" alt="" width="600" height="480" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+                    </div>
+                    <h3>Cheminots (15–17 ans) — Île du Flambeau</h3>
+                    <p><em>« Éclairons le chemin ! »</em></p>
+                    <p><strong>Flambeau :</strong> Je deviens une lumière pour les autres.</p>
+                    <p>Ils exercent leurs responsabilités et apprennent à guider, discerner et s'engager.</p>
+                </div>
+                <div class="feature-item island-card island-esperance">
+                    <div class="island-illustration" aria-hidden="true">
+                        <img src="img/illustrations/ile-esperance.webp" alt="" width="1643" height="860" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+                    </div>
+                    <h3>Routiers (18–21 ans) — Île de l'Espérance</h3>
+                    <p><em>« Être une lumière pour le monde ! »</em></p>
+                    <p><strong>Espérance :</strong> Je porte cette lumière dans le monde.</p>
+                    <p>Au service et dans la foi, ils accompagnent les plus jeunes et portent la lumière au-delà du camp.</p>
+                </div>
+            </div>
+
+            <p class="note">Chaque scout est appelé à devenir un porteur de lumière dans sa famille, son école, son unité et sa communauté.</p>
+        </section>
+
+        <section id="bethleem" class="section-bethleem">
+            <h2><span aria-hidden="true">⭐</span> L'Île de l'Étoile de Bethléem</h2>
+            <div class="bethleem-illustration" aria-hidden="true">
+                <img src="img/illustrations/bethleem.webp" alt="" width="1774" height="887" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
+            </div>
+            <p>Au cœur du camp, l'Île de l'Étoile de Bethléem désigne l'espace aménagé pour le recueillement, la prière, la méditation de la Parole de Dieu et les temps spirituels : chapelet, prières du matin et du soir, découverte des saints patrons, célébration de Noël.</p>
+            <p>Elle symbolise l'étoile centrale qui guide les cinq îles vers la rencontre du Christ. Dans la paix et la clarté, chaque scout est invité à découvrir que la véritable lumière de Noël naît dans l'amour, le partage et la naissance de Jésus-Christ.</p>
+        </section>
+
+        <section id="constellation" class="section-constellation">
+            <h2><span aria-hidden="true">✨</span> La Grande Constellation</h2>
+            <p>Cinq branches scoutes — les Oisillons de l'Aurore, les Louveteaux de l'Éclat, les Éclaireurs de la Vaillance, les Cheminots du Flambeau et les Routiers de l'Espérance — se rassemblèrent alors au Port d'attache pour donner naissance à la Grande Constellation, comprenant que la véritable lumière de Noël naît dans le cœur de chaque scout qui choisit d'aimer, de servir et d'illuminer le monde.</p>
+
+            <div class="constellation-map" aria-hidden="true">
+                <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line x1="50" y1="50" x2="22" y2="20" />
+                    <line x1="50" y1="50" x2="78" y2="24" />
+                    <line x1="50" y1="50" x2="18" y2="76" />
+                    <line x1="50" y1="50" x2="82" y2="74" />
+                    <line x1="50" y1="50" x2="50" y2="12" />
+                </svg>
+                <span class="constellation-center">★</span>
+                <span class="constellation-node node-aurore" title="Île de l'Aurore"></span>
+                <span class="constellation-node node-eclat" title="Île de l'Éclat"></span>
+                <span class="constellation-node node-vaillance" title="Île de la Vaillance"></span>
+                <span class="constellation-node node-flambeau" title="Île du Flambeau"></span>
+                <span class="constellation-node node-esperance" title="Île de l'Espérance"></span>
+            </div>
+
+            <p class="constellation-devise">« UN SEUL ARCHIPEL, UNE SEULE FAMILLE, MILLE ÉTOILES ! »</p>
+        </section>
+
+        <section id="rituels">
+            <h2><span aria-hidden="true">✨</span> Rituels et progression</h2>
+            <p>Tout au long du camp, des rituels communs donnent sens à l'aventure et rassemblent les cinq branches.</p>
+
+            <div class="ritual-path">
+                <article class="ritual-item">
+                    <svg class="ritual-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <circle cx="24" cy="24" r="3" fill="currentColor" />
+                        <circle cx="12" cy="14" r="2" fill="currentColor" />
+                        <circle cx="36" cy="16" r="2" fill="currentColor" />
+                        <circle cx="16" cy="34" r="2" fill="currentColor" />
+                        <circle cx="34" cy="32" r="2" fill="currentColor" />
+                        <line x1="24" y1="24" x2="12" y2="14" stroke="currentColor" stroke-width="1" />
+                        <line x1="24" y1="24" x2="36" y2="16" stroke="currentColor" stroke-width="1" />
+                        <line x1="24" y1="24" x2="16" y2="34" stroke="currentColor" stroke-width="1" />
+                        <line x1="24" y1="24" x2="34" y2="32" stroke="currentColor" stroke-width="1" />
+                    </svg>
+                    <h3>La naissance de la Grande Constellation</h3>
+                    <p>Moment fondateur : chaque branche arrive au Port d'attache avec son drapeau, son cri et son emblème. Les cinq îles sont réunies sur la carte générale pour former une grande constellation sous le signe de l'Étoile de Bethléem.</p>
+                </article>
+                <article class="ritual-item">
+                    <svg class="ritual-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <rect x="10" y="14" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline points="10,14 24,26 38,14" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <h3>Le Messager des étoiles</h3>
+                    <p>Personnage incarné aux moments clés pour lire les lettres d'appel, annoncer les étapes et préserver le mystère, sans alourdir le quotidien.</p>
+                </article>
+                <article class="ritual-item">
+                    <svg class="ritual-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <rect x="10" y="10" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+                        <line x1="18" y1="18" x2="30" y2="18" stroke="currentColor" stroke-width="2" />
+                        <line x1="18" y1="24" x2="30" y2="24" stroke="currentColor" stroke-width="2" />
+                        <line x1="18" y1="30" x2="26" y2="30" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <h3>La Carte de l'Archipel</h3>
+                    <p>La carte générale affiche les cinq îles-repères, l'Île de l'Étoile de Bethléem et l'avancée collective de chaque branche.</p>
+                </article>
+                <article class="ritual-item">
+                    <svg class="ritual-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <polygon points="24,8 28,18 39,19 31,27 33,38 24,32 15,38 17,27 9,19 20,18" fill="currentColor" />
+                    </svg>
+                    <h3>Les fragments de lumière</h3>
+                    <p>Étoiles, pièces de puzzle, rubans ou symboles remis après les missions. Ils valorisent la participation, l'effort, l'entraide et le service, de manière collective et non punitive.</p>
+                </article>
+                <article class="ritual-item">
+                    <svg class="ritual-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="24" cy="24" r="4" fill="currentColor" />
+                        <circle cx="14" cy="14" r="2" fill="currentColor" />
+                        <circle cx="34" cy="14" r="2" fill="currentColor" />
+                        <circle cx="14" cy="34" r="2" fill="currentColor" />
+                        <circle cx="34" cy="34" r="2" fill="currentColor" />
+                    </svg>
+                    <h3>La Constellation commune</h3>
+                    <p>Installation visuelle centrale assemblée par les apports des cinq branches, jusqu'à l'illumination finale lors de la veillée et de la célébration de Noël.</p>
+                </article>
+            </div>
+        </section>
+
         <section id="programme">
-            <h2>📅 Le Programme : Black Starfish 2025</h2>
-            <p>Thème : <strong>L'Archipel des Étoiles</strong>. Un parcours intense rythmé par la prière, le service et le jeu.</p>
+            <h2><span aria-hidden="true">📅</span> Les six phases de l'aventure</h2>
+            <p>Le camp se vit en six phases narratives, de l'appel initial au retour des porteurs de lumière.</p>
 
-            <div class="tabs-container">
-                <button class="tab-btn active" data-tab="jour1">J1 - Ven 26</button>
-                <button class="tab-btn" data-tab="jour2">J2 - Sam 27</button>
-                <button class="tab-btn" data-tab="jour3">J3 - Dim 28</button>
-                <button class="tab-btn" data-tab="jour4">J4 - Lun 29</button>
-                <button class="tab-btn" data-tab="jour5">J5 - Mar 30</button>
-            </div>
+            <ol class="phase-timeline">
+                <li class="phase-item">
+                    <span class="phase-number">1</span>
+                    <div class="phase-content">
+                        <h3>L'appel des étoiles</h3>
+                        <p>Accueil au Port d'attache, découverte de l'univers, lecture de la légende et cérémonie d'ouverture.</p>
+                    </div>
+                </li>
+                <li class="phase-item">
+                    <span class="phase-number">2</span>
+                    <div class="phase-content">
+                        <h3>L'embarquement</h3>
+                        <p>Installation des espaces de vie par branche, aménagement de l'Île de l'Étoile de Bethléem, appropriation des règles de vie et de sécurité.</p>
+                    </div>
+                </li>
+                <li class="phase-item">
+                    <span class="phase-number">3</span>
+                    <div class="phase-content">
+                        <h3>L'exploration des îles</h3>
+                        <p>Activités, défis et missions adaptés à chaque branche pour vivre les valeurs de son île et recueillir des fragments de lumière.</p>
+                    </div>
+                </li>
+                <li class="phase-item">
+                    <span class="phase-number">4</span>
+                    <div class="phase-content">
+                        <h3>La réunification des lumières</h3>
+                        <p>Grands jeux interbranches, actions de service, partage de compétences et défis coopératifs.</p>
+                    </div>
+                </li>
+                <li class="phase-item">
+                    <span class="phase-number">5</span>
+                    <div class="phase-content">
+                        <h3>La révélation de Bethléem</h3>
+                        <p>Temps fort spirituel de Noël : veillée, Nativité, prière, célébration et achèvement de la Constellation commune.</p>
+                    </div>
+                </li>
+                <li class="phase-item">
+                    <span class="phase-number">6</span>
+                    <div class="phase-content">
+                        <h3>Le retour des porteurs de lumière</h3>
+                        <p>Bilan, engagement personnel et communautaire, clôture et envoi dans les familles, les écoles et les unités.</p>
+                    </div>
+                </li>
+            </ol>
 
-            <div class="tab-content">
-                
-                <div id="jour1" class="day-panel active">
-                    <h3>Vendredi 26 : L'Embarquement</h3>
-                    <ul class="schedule-list">
-                        <li><span class="time">07h15</span> 📍 Rassemblement Terrain Golden (Vérifications)</li>
-                        <li><span class="time">07h45</span> 🚍 Départ pour Oghlwapo</li>
-                        <li><span class="time">09h00</span> 🌍 À la découverte du peuple Gwa</li>
-                        <li><span class="time">11h00</span> 🛠️ Techniques d'installations</li>
-                        <li><span class="time">12h00</span> 🍽️ Angélus + Déjeuner</li>
-                        <li><span class="time">16h00</span> 👋 Mot de bienvenue + Consignes</li>
-                        <li><span class="time">20h15</span> 🙏 Mini Veillée de prières</li>
-                        <li><span class="time">22h00</span> 🌙 Couvre-feu + CDC</li>
-                    </ul>
-                </div>
-
-                <div id="jour2" class="day-panel">
-                    <h3>Samedi 27 : L'Archipel des Talents</h3>
-                    <ul class="schedule-list">
-                        <li><span class="time">05h30</span> 🌅 Réveil, Prière & Montée des couleurs</li>
-                        <li><span class="time">06h30</span> ⛪ Messe</li>
-                        <li><span class="time">09h00</span> ⚜️ Activité 1 par branche</li>
-                        <li><span class="time">15h00</span> 🎨 Atelier : L'Archipel des Talents</li>
-                        <li><span class="time">20h15</span> 📖 Dieu est avec nous (Vie des Saints Patrons)</li>
-                        <li><span class="time">21h00</span> 🐯 Projection "Le Livre de la Jungle"</li>
-                        <li><span class="time">22h00</span> 🌙 Couvre-feu + CDC</li>
-                    </ul>
-                </div>
-
-                <div id="jour3" class="day-panel">
-                    <h3>Dimanche 28 : Les Olympiades</h3>
-                    <ul class="schedule-list">
-                        <li><span class="time">05h30</span> 🌅 Réveil, Prière & Montée des couleurs</li>
-                        <li><span class="time">06h30</span> ⛪ Messe Dominicale</li>
-                        <li><span class="time">09h00</span> ⚜️ Activité 4 par branche</li>
-                        <li><span class="time">15h00</span> 🏆 Les Grandes Olympiades</li>
-                        <li><span class="time">21h00</span> 🎤 Autour du feu : Soirée Karaoké</li>
-                        <li><span class="time">22h00</span> 🌙 Couvre-feu + CDC</li>
-                    </ul>
-                </div>
-
-                <div id="jour4" class="day-panel">
-                    <h3>Lundi 29 : Le Grand Feu</h3>
-                    <ul class="schedule-list">
-                        <li><span class="time">05h30</span> 🌅 Réveil & Sport</li>
-                        <li><span class="time">09h00</span> 📝 Évaluation</li>
-                        <li><span class="time">15h00</span> 🤝 Bonne Action (Service)</li>
-                        <li><span class="time">16h00</span> 🔥 Préparatifs du Feu de Camp</li>
-                        <li><span class="time">20h15</span> 🔥 Grand Feu de Camp (Thème : Années 80)</li>
-                        <li><span class="time">22h30</span> 🌙 Couvre-feu + CDC</li>
-                    </ul>
-                </div>
-
-                <div id="jour5" class="day-panel">
-                    <h3>Mardi 30 : Le Retour</h3>
-                    <ul class="schedule-list">
-                        <li><span class="time">05h30</span> 🌅 Réveil, Prière & Corvées</li>
-                        <li><span class="time">07h15</span> 🍳 Petit Déjeuner</li>
-                        <li><span class="time">10h00</span> 🧹 Grand Rangement + Nettoyage</li>
-                        <li><span class="time">12h00</span> 🚍 Angélus + Départ</li>
-                        <li><span class="time">13h00</span> 📍 Arrivée Terrain Golden + Prière finale</li>
-                    </ul>
-                </div>
-
-            </div>
+            <p class="note">Le planning détaillé des quatre jours sera publié lorsque l'équipe d'organisation l'aura validé.</p>
         </section>
-        
+
         <section id="activity">
-            <h2>⚜️ Au Cœur de l'Action</h2>
-            <p>Le scoutisme alterne moments physiques, techniques et créatifs pour que chaque jeune révèle son talent.</p>
-            
+            <h2><span aria-hidden="true">⚜️</span> Au cœur de l'action</h2>
+            <p>Le camp alterne des temps d'aventure, d'apprentissage, de coopération, de service, de créativité, de vie de camp et de spiritualité. Les défis sont adaptés aux âges et aux capacités, avec des temps propres à chaque branche et des temps interbranches pour bâtir l'unité du groupe. Les Routiers contribuent au service, à l'accompagnement et à l'animation, sans se substituer à l'encadrement adulte responsable.</p>
+
             <div class="activity-cards">
                 <div class="card">
-                    <h3>🌲 Technique</h3>
-                    <p>Nœuds, brêlages, boussole et secourisme.</p>
+                    <h3><span aria-hidden="true">🌲</span> Aventure et découverte</h3>
+                    <p>Exploration, défis, grands jeux.</p>
                 </div>
                 <div class="card">
-                    <h3>🔥 Vie de Groupe</h3>
-                    <p>Cuisine au feu de bois, services et entraide.</p>
+                    <h3><span aria-hidden="true">📚</span> Apprentissage et progression</h3>
+                    <p>Activités adaptées par branche et accompagnement.</p>
                 </div>
                 <div class="card">
-                    <h3>🎨 Créativité</h3>
-                    <p>Chants, sketches de veillée et expression.</p>
+                    <h3><span aria-hidden="true">🤝</span> Coopération et service</h3>
+                    <p>Entraide, actions de service, défis collectifs.</p>
+                </div>
+                <div class="card">
+                    <h3><span aria-hidden="true">🎨</span> Créativité et veillées</h3>
+                    <p>Expression, chants, sketches, veillées et feu de camp.</p>
+                </div>
+                <div class="card">
+                    <h3><span aria-hidden="true">🙏</span> Spiritualité</h3>
+                    <p>Prière, recueillement, célébration de Noël.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="infos">
+            <h2><span aria-hidden="true">🧭</span> Infos pratiques</h2>
+            <ul class="info-list info-grid">
+                <li><strong>Dates :</strong> du 26 au 29 décembre 2026 (4 jours).</li>
+                <li><strong>Lieu :</strong> M'Batto Bouaké.</li>
+                <li><strong>Participants :</strong> jusqu'à 100 jeunes de 4 à 21 ans.</li>
+                <li><strong>Organisateur :</strong> ASCCI — Région d'Abidjan — District de BTS — Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II.</li>
+                <li><strong>Participation financière :</strong></li>
+                <li class="tarif-item">10 000 FCFA — Adhésion scout payée.</li>
+                <li class="tarif-item">12 500 FCFA — Adhésion scout non payée.</li>
+                <li><strong>Kit du campeur :</strong> foulard du camp et diplôme de participation.</li>
+                <li><strong>Sécurité :</strong> activités et encadrement adaptés à chaque tranche d'âge, dans le respect des règles d'hygiène et de sécurité.</li>
+                <li><strong>Rassemblement :</strong> Terrain Golden de la Cité Performer A.</li>
+            </ul>
+        </section>
+
+        <section id="documents">
+            <h2><span aria-hidden="true">📂</span> Documents utiles</h2>
+            <p>Les documents officiels de l'édition 2026 seront publiés ici dès leur validation par l'équipe d'organisation. Les documents de l'édition précédente ne sont pas applicables à cette édition.</p>
+            <p class="note">Emplacement prévu : <code>public/documents/2026/</code>. Fichiers attendus : <code>autorisation_parentale_2026.pdf</code>, <code>fiche_sanitaire_2026.pdf</code>, <code>trousseau_2026.pdf</code>, <code>autorisation_photographique_2026.pdf</code>, <code>formulaire_routiers_2026.pdf</code>.</p>
+
+            <div class="file-list">
+                <div class="file-card">
+                    <div class="icon-wrapper bag">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    </div>
+                    <div class="file-info">
+                        <h3>Trousseau du campeur</h3>
+                        <span>PDF • Liste du matériel (à valider) • Fichier attendu : trousseau_2026.pdf</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="icon-wrapper health">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+                    <div class="file-info">
+                        <h3>Fiche sanitaire</h3>
+                        <span>PDF • Obligatoire (à valider) • Fichier attendu : fiche_sanitaire_2026.pdf</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="icon-wrapper sign">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                    </div>
+                    <div class="file-info">
+                        <h3>Autorisation parentale</h3>
+                        <span>PDF • Signature requise (à valider) • Fichier attendu : autorisation_parentale_2026.pdf</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="icon-wrapper sign">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                    </div>
+                    <div class="file-info">
+                        <h3>Autorisation photographique</h3>
+                        <span>PDF • Facultatif, document distinct (à valider) • Fichier attendu : autorisation_photographique_2026.pdf</span>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="icon-wrapper bag">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    </div>
+                    <div class="file-info">
+                        <h3>Formulaire Routiers majeurs</h3>
+                        <span>PDF • Participants 18–21 ans (à valider) • Fichier attendu : formulaire_routiers_2026.pdf</span>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="contact">
-            <h2>📞 Prêts à embarquer ?</h2>
-            <p>La maitrise du groupe est à votre écoute :</p>
-            
+            <h2><span aria-hidden="true">📞</span> Contact</h2>
+            <p>La maîtrise du groupe est à votre écoute.</p>
+
             <div class="contact-info">
-                <p><strong>📍 Rassemblement :</strong> 26 Décembre à 07h00 à l'espace Golden</p>
                 <ul class="contact-list">
-                    <li>📞 Cheftaine CAYO : <a href="tel:0757493791">07 57 49 37 91</a></li>
-                    <li>📞 Cheftaine DIOP : <a href="tel:0709785225">07 09 78 52 25</a></li>
-                    <li>📧 Email : <a href="mailto:groupescout.blackstarfish.bts@gmail.com" class="contact-list-a">groupescout.blackstarfish.bts@gmail.com</a></li>
+                    <li>📞 Cheftaine Kohio Lynka — Chef de groupe : <a href="tel:0769906097">07 69 90 60 97</a></li>
+                    <li>📞 Chef Monnan Jean-Marc — Financier du groupe : <a href="tel:0171718770">01 71 71 87 70</a></li>
                 </ul>
             </div>
-            
-            <div class="cta-box">
-                <p>Documents requis : Fiche de santé, Autorisation parentale.</p>
-                <button type="button" id="download-btn" class="btn btn-glow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>Télécharger les fiches</span>
-                </button>
         </section>
+
         <section id="maps">
-            <h2>🗺️ Localisation & Départ</h2>
-            <p>Le camp se déroulera sur le site scout d'<strong>Oghlwapo</strong> (Sous-préfecture d'Alépé), un lieu sécurisé et propice à l'aventure.</p>
-
-            <div class="map-wrapper">
-                <div class="google-map">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3972.1331483652793!2d-3.7398990000000003!3d5.396675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNcKwMjMnNDguMCJOIDPCsDQ0JzIzLjYiVw!5e0!3m2!1sfr!2sci!4v1765060848501!5m2!1sfr!2sci" 
-                        width="100%" 
-                        height="400" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
-                </div>
-
-                <div class="map-info">
-                    <h3>🚍 Point de Rassemblement</h3>
-                    <ul>
-                        <li><strong>Lieu :</strong> Espace Golden</li>
-                        <li><strong>Date :</strong> 26 Décembre 2025</li>
-                        <li><strong>Heure de rassemblement :</strong> 06h30</li>
-                        <li><strong>Heure de départ :</strong> 07h30</li>
-                    </ul>
-                    <!-- <a href="https://waze.com/ul?ll=5.5686,-3.8056&navigate=yes" target="_blank" class="btn">Ouvrir dans Waze</a> -->
-                </div>
-            </div>
+            <h2><span aria-hidden="true">🗺️</span> Localisation</h2>
+            <p>Le camp se déroulera à M'Batto Bouaké. Point de rassemblement : Terrain Golden de la Cité Performer A. Les modalités d'accès seront communiquées par l'équipe d'organisation.</p>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 L'Archipel des Étoiles - Groupe Scout - BLACK STARFISH.</p>
-    </footer>
-    <div id="modal-docs" class="modal-overlay hidden">
-        <div class="modal-box">
-            <button class="close-modal" aria-label="Fermer">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            
-            <div class="modal-header">
-                <h3>📂 • Documents Requis</h3>
-                <p>Veuillez télécharger, remplir et signer les fiches suivantes avant le départ.</p>
-            </div>
-            
-            <div class="file-list">
-                
-                <a href="docs/trousseau.pdf" download class="file-card">
-                    <div class="icon-wrapper bag">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-                    </div>
-                    <div class="file-info">
-                        <h4>Trousseau du Campeur</h4>
-                        <span>PDF • Liste des affaires</span>
-                    </div>
-                    <div class="download-action">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    </div>
-                </a>
-
-                <a href="docs/fiche_sanitaire.pdf" download class="file-card">
-                    <div class="icon-wrapper health">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                    </div>
-                    <div class="file-info">
-                        <h4>Fiche Sanitaire</h4>
-                        <span>PDF • Obligatoire</span>
-                    </div>
-                    <div class="download-action">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    </div>
-                </a>
-
-                <a href="docs/autorisation.pdf" download class="file-card">
-                    <div class="icon-wrapper sign">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
-                    </div>
-                    <div class="file-info">
-                        <h4>Autorisation Parentale</h4>
-                        <span>PDF • Signature requise</span>
-                    </div>
-                    <div class="download-action">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    </div>
-                </a>
-
-            </div>
+        <div class="footer-inner">
+            <img src="public/images/logo-black-starfish.png" alt="" class="footer-logo" aria-hidden="true">
+            <p class="footer-devise">« UN SEUL ARCHIPEL, UNE SEULE FAMILLE, MILLE ÉTOILES ! »</p>
+            <nav class="footer-nav" aria-label="Navigation secondaire">
+                <a href="#presentation">Le camp</a>
+                <a href="#iles">Les îles</a>
+                <a href="#programme">Programme</a>
+                <a href="#infos">Infos pratiques</a>
+                <a href="#documents">Documents</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <p class="footer-copy">&copy; 2026 L'Archipel des Étoiles — BLACK STARFISH — ASCCI, Région d'Abidjan, District de BTS, Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II.</p>
         </div>
-    </div>
-    <script src="script.js"></script>
-</body>
+    </footer>
 
+</body>
 </html>
