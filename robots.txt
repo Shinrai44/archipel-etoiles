@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://archipel-etoiles.onrender.com/sitemap.xml
+Sitemap: https://archipel-etoiles.pages.dev/sitemap.xml
