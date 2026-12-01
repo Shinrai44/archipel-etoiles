@@ -61,7 +61,7 @@ body {
     line-height: 1.6;
     /* Dégradé subtil pour faire ressortir l'effet de verre (Glowmorphism) */
     background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
-    background-attachment: fixed;
+    background-attachment: scroll;
  }
 body.no-scroll {
     overflow: hidden;
@@ -632,6 +632,16 @@ body.dark-mode .burger-menu {
 body.dark-mode .nav-links {
     background-color: #121A3A;
     box-shadow: 0 10px 20px rgba(0,0,0,0.9);
+}
+
+/* Menu mobile lisible en thème clair */
+body:not(.dark-mode) .nav-links {
+    background-color: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+body:not(.dark-mode) .nav-links a {
+    color: var(--fondation-clair);
 }
 
 /* --- FOOTER EN MODE NUIT --- */
@@ -1645,7 +1655,7 @@ body:not(.dark-mode) .footer-copy {
 
 /* Thème clair : contrastes du header */
 body:not(.dark-mode) .nav-links a {
-    color: var(--color-text);
+    color: var(--fondation-clair);
 }
 
 body:not(.dark-mode) .brand-subtitle {
@@ -1996,3 +2006,8 @@ footer {
     padding: 20px;
 }
 
+/* --- FIX LINK-IN-TEXT-BLOCK --- */
+.contact-list a {
+    color: var(--fondation-clair);
+    text-decoration: underline;
+}
