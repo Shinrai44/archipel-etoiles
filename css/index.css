@@ -88,6 +88,36 @@ p {
     font-size: 1.05rem;
 }
 
+/* --- LIEN D'ÉVITEMENT (B2) --- */
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background-color: #1B2430;
+    color: #EAF0FF;
+    font-weight: 700;
+    border-radius: 6px;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #D4AF37;
+    outline-offset: 2px;
+}
+
+/* Cibles de navigation : le focus est programmatique, sans anneau de conteneur. */
+main:focus,
+main:focus-visible,
+section:focus,
+section:focus-visible {
+    outline: none;
+}
+
 /* --- 4. HEADER & NAVIGATION --- */
 header {
     position: sticky;
@@ -519,7 +549,7 @@ footer {
     .nav-links {
         display: none;
         position: absolute;
-        top: 70px; left: 0; width: 100%;
+        top: calc(100% + 1px); left: 0; width: 100%;
         background-color: var(--fondation);
         flex-direction: column;
         padding: 20px;
@@ -556,6 +586,12 @@ footer {
     justify-content: center;
 }
 .theme-btn:hover { background: var(--magie); border-color: var(--magie); }
+
+/* En thème clair, la bordure blanche du bouton de thème ne se distingue pas
+   du header. :not(:hover) préserve la bordure dorée du survol existant. */
+body:not(.dark-mode) .theme-btn:not(:hover) {
+    border-color: #147A70;
+}
 
 /* --- QUAND LE MODE NUIT EST ACTIVÉ --- */
 body.dark-mode {
@@ -791,7 +827,7 @@ body.dark-mode .file-card.is-downloading .download-action svg {
     gap: 12px; /* Espace entre icône et texte */
     
     /* Dégradé dynamique (Rouge Terre -> Orange Brûlé) */
-    background: linear-gradient(135deg, var(--acccent) 0%, #d65a5c 100%);
+    background: linear-gradient(135deg, #147A70 0%, #A03A3C 100%);
     color: white;
     
     font-family: var(--font-corps);
@@ -823,7 +859,7 @@ body.dark-mode .file-card.is-downloading .download-action svg {
     transform: translateY(-4px) scale(1.02);
     
     /* Le dégradé change légèrement */
-    background: linear-gradient(135deg, #d65a5c 0%, var(--secondaire) 100%);
+    background: linear-gradient(135deg, #A03A3C 0%, #5A3F7A 100%);
     
     /* GROSSE LUEUR MAGIQUE (Double ombre) */
     box-shadow: 
@@ -867,13 +903,25 @@ body.dark-mode .file-card.is-downloading .download-action svg {
 /* --- ADAPTATION MODE NUIT --- */
 body.dark-mode .btn-glow {
     /* Plus de contraste la nuit */
+    background: linear-gradient(135deg, #0F6B61 0%, #A03A3C 100%);
     box-shadow: 0 0 20px rgba(188, 71, 73, 0.3);
     border: 1px solid rgba(255,255,255,0.1);
 }
 body.dark-mode .btn-glow:hover {
+    background: linear-gradient(135deg, #A03A3C 0%, #7B5EA7 100%);
     box-shadow: 
         0 0 30px rgba(188, 71, 73, 0.7),
         0 0 10px var(--magie);
+}
+
+/* CTA secondaire du héros en thème sombre : fond suffisamment contrasté.
+   Le survol existant (#A03A3C) est conservé explicitement, car ce sélecteur
+   est plus spécifique que .btn:hover. */
+body.dark-mode .btn-hero:not(.btn-glow) {
+    background-color: #147A70;
+}
+body.dark-mode .btn-hero:not(.btn-glow):hover {
+    background-color: #A03A3C;
 }
 
 /* --- STYLES DU PRIX --- */
@@ -1378,6 +1426,12 @@ a:focus-visible, button:focus-visible, .file-card:focus-visible {
     border-radius: 4px;
 }
 
+/* CTA du héros en thème clair : le panneau vitré est plus clair que le fond
+   de page, #8A6A00 n'y atteint que 2,93–2,98:1. */
+body:not(.dark-mode) .banderole .btn:focus-visible {
+    outline-color: #5A4500;
+}
+
 /* Navigation : soulignement progressif */
 .nav-links a {
     position: relative;
@@ -1469,11 +1523,42 @@ a:focus-visible, button:focus-visible, .file-card:focus-visible {
 
 /* Réduction des mouvements */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    section {
+        transition: none !important;
+    }
+
+    section:hover {
+        transform: none !important;
+    }
+
+    .btn-glow::after {
+        transition: none !important;
+    }
+
+    .btn-glow:hover::after {
+        left: -100%;
+    }
+
     a, button, .file-card, .island-card, .ritual-item, .phase-content, .card, .feature-item,
     .nav-links a::after, .footer-nav a::after, .phase-number, .constellation-center, .constellation-node {
         transition: none !important;
         animation: none !important;
         transform: none !important;
+    }
+
+    /* Le skip link reste masqué hors focus : son décalage est structurel,
+       pas une animation. La règle globale ci-dessus l'écraserait. */
+    .skip-link {
+        transform: translateY(-200%) !important;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+        transform: translateY(0) !important;
     }
 
     .island-card:hover,
@@ -1512,6 +1597,51 @@ a:focus-visible, button:focus-visible, .file-card:focus-visible {
     content: '';
 }
 
+/* Correction ciblée Infos pratiques — Phase 5 */
+#infos .info-grid > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 20px;
+}
+
+#infos .info-grid__text {
+    display: block;
+}
+
+#infos .info-grid > .info-finance {
+    grid-column: 1 / -1;
+    gap: 12px;
+}
+
+#infos .info-finance > strong {
+    color: var(--fondation-clair);
+}
+
+#infos .tarif-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+#infos .info-grid > .info-grid__wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 360px) {
+    #infos .info-grid > li {
+        padding: 16px;
+    }
+
+    #infos .tarif-item {
+        padding: 12px;
+    }
+
+    #infos .tarif-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 .documents-note {
     max-width: 720px;
     margin: 0 auto 24px;
@@ -1539,9 +1669,9 @@ a:focus-visible, button:focus-visible, .file-card:focus-visible {
     text-align: center;
 }
 
-#maps p {
-    max-width: 720px;
-    margin: 0 auto;
+#maps .map-intro {
+    max-width: 760px;
+    margin: 0 auto 26px;
     text-align: center;
     color: var(--color-text-muted);
 }
@@ -1581,6 +1711,12 @@ a:focus-visible, button:focus-visible, .file-card:focus-visible {
 
 .footer-nav a:hover {
     color: var(--magie);
+}
+
+/* Le footer reste sombre en thème clair : var(--magie) (#8A6A00) n'y
+   atteint que 3,09:1. Utiliser le doré clair sur ce fond sombre. */
+body:not(.dark-mode) .footer-nav a:hover {
+    color: #D4AF37;
 }
 
 .footer-copy {
@@ -1643,10 +1779,14 @@ body:not(.dark-mode) .footer-copy {
 
 /* --- PHASE 4B.2 : TARIFS --- */
 .tarif-item {
-    background: var(--color-surface-elevated);
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    text-wrap: balance;
+    background: var(--color-surface);
     border: 1px solid var(--color-border-soft);
     border-radius: 12px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     font-weight: 700;
     color: var(--color-text);
 }
@@ -1733,6 +1873,13 @@ body:not(.dark-mode) .banderole-content .devise {
 
     .nav-links a {
         font-size: 0.8rem;
+    }
+}
+
+/* B2 : sur mobile, la marge tablette ne doit pas décaler le menu plein écran. */
+@media (max-width: 768px) {
+    .nav-links {
+        margin-left: 0;
     }
 }
 
@@ -2010,4 +2157,753 @@ footer {
 .contact-list a {
     color: var(--fondation-clair);
     text-decoration: underline;
+}
+
+/* --- PHASE 3 : CARTE INTERACTIVE ET LOCALISATION --- */
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+#maps {
+    overflow: visible;
+}
+
+#maps:hover {
+    transform: none;
+}
+
+.map-locations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.map-location {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-soft);
+    border-top: 4px solid var(--fondation-clair);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: left;
+}
+
+.map-location--camp {
+    border-top-color: var(--magie);
+}
+
+.map-location--golden {
+    border-top-color: var(--fondation-clair);
+}
+
+.map-location h3 {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.map-location p {
+    max-width: none;
+    margin: 0 0 9px;
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    text-align: left;
+}
+
+.map-location .map-location__eyebrow {
+    color: var(--fondation-clair);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.map-location--camp .map-location__eyebrow {
+    color: var(--magie);
+}
+
+.map-location .map-coordinates {
+    display: inline-block;
+    width: auto;
+    margin-bottom: 12px;
+    padding: 5px 9px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 8px;
+    background: rgba(20, 122, 112, 0.08);
+    color: var(--color-text);
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.map-location__link {
+    display: inline-block;
+    color: var(--fondation-clair);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.map-location__link:hover {
+    color: var(--color-primary-hover);
+}
+
+.map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.map-visual {
+    min-width: 0;
+}
+
+.camp-map {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    min-height: 320px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 18px;
+    background: #dbe7ef;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+#camp-map.leaflet-container {
+    background: #dbe7ef;
+    font-family: var(--font-corps);
+}
+
+.map-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 24px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.13), transparent 55%),
+        var(--color-surface-elevated);
+    color: var(--color-text);
+}
+
+.map-loading[hidden] {
+    display: none;
+}
+
+.map-loading p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.93rem;
+    text-align: center;
+}
+
+.map-loading p strong {
+    color: var(--color-text);
+    font-family: var(--font-titre);
+    font-size: 1.05rem;
+}
+
+.map-hint {
+    margin: 10px 4px 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.map-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.map-legend {
+    padding: 18px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 18px;
+    background: var(--color-surface-elevated);
+}
+
+.map-legend h3 {
+    color: var(--color-text);
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.map-legend ul {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.map-legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.map-legend li strong {
+    color: var(--color-text);
+}
+
+.map-legend__pin {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.map-legend__pin--camp {
+    background: #8a6a00;
+}
+
+.map-legend__pin--golden {
+    background: #147a70;
+}
+
+.map-legend__line {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 4px;
+    margin-top: 7px;
+    border-radius: 2px;
+    background: #8a6a00;
+    box-shadow: 0 0 0 1px #ffffff;
+}
+
+.map-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--acccent);
+    color: #ffffff;
+    font-family: var(--font-corps);
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.map-btn:hover {
+    background: var(--color-primary-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
+}
+
+.map-btn--secondary {
+    border-color: var(--fondation-clair);
+    background: transparent;
+    color: var(--fondation-clair);
+    box-shadow: none;
+}
+
+.map-btn--secondary:hover {
+    border-color: var(--color-primary-hover);
+    background: rgba(20, 122, 112, 0.1);
+    color: var(--color-primary-hover);
+}
+
+.map-btn--locate {
+    border-style: dashed;
+}
+
+.map-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+    transform: none;
+}
+
+.map-btn[hidden],
+.map-user-route[hidden],
+.map-legend li[hidden] {
+    display: none;
+}
+
+.map-btn:focus-visible,
+.map-location__link:focus-visible,
+.map-marker:focus-visible,
+#camp-map:focus-visible,
+#camp-map .leaflet-control-zoom a:focus-visible,
+#camp-map .leaflet-control-attribution a:focus-visible,
+#camp-map .leaflet-popup:focus-visible,
+#camp-map a.leaflet-popup-close-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.map-help {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.map-status {
+    margin: 0;
+    padding: 9px 11px;
+    border-left: 3px solid transparent;
+    border-radius: 0 8px 8px 0;
+    color: var(--color-text);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.map-status:empty {
+    display: none;
+}
+
+.map-status[data-state="info"] {
+    border-left-color: var(--fondation-clair);
+    background: rgba(20, 122, 112, 0.09);
+}
+
+.map-status[data-state="success"] {
+    border-left-color: #147a70;
+    background: rgba(20, 122, 112, 0.12);
+}
+
+.map-status[data-state="error"] {
+    border-left-color: #b42318;
+    background: rgba(180, 35, 24, 0.1);
+    color: #7a1c14;
+}
+
+.map-user-route {
+    padding: 13px;
+    border: 1px solid var(--color-border-soft);
+    border-left: 4px solid var(--magie);
+    border-radius: 12px;
+    background: var(--color-surface-elevated);
+}
+
+.map-user-route p {
+    margin: 0 0 10px;
+    color: var(--color-text);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.map-route-note {
+    margin-top: 22px;
+    padding: 17px 20px;
+    border: 1px solid var(--color-border-soft);
+    border-left: 4px solid var(--magie);
+    border-radius: 14px;
+    background: var(--color-surface-elevated);
+    text-align: left;
+}
+
+.map-route-note p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.map-route-note p + p {
+    margin-top: 6px;
+}
+
+.map-route-note strong {
+    color: var(--color-text);
+}
+
+.map-route-note a {
+    color: var(--fondation-clair);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.map-privacy {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px dashed var(--color-border-soft);
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.map-privacy strong {
+    color: var(--color-text);
+}
+
+body.dark-mode .map-location .map-coordinates {
+    background: rgba(58, 175, 185, 0.12);
+}
+
+body.dark-mode .map-location__link,
+body.dark-mode .map-route-note a {
+    color: var(--magie);
+}
+
+body.dark-mode .map-btn {
+    background: var(--acccent);
+    color: #0b1026;
+}
+
+body.dark-mode .map-btn:hover {
+    background: var(--color-primary-hover);
+    color: #0b1026;
+}
+
+body.dark-mode .map-btn--secondary {
+    border-color: var(--magie);
+    background: transparent;
+    color: var(--magie);
+}
+
+body.dark-mode .map-btn--secondary:hover {
+    border-color: var(--color-primary-hover);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--color-primary-hover);
+}
+
+body.dark-mode .map-status[data-state="success"] {
+    background: rgba(58, 175, 185, 0.14);
+}
+
+body.dark-mode .map-status[data-state="error"] {
+    border-left-color: #ffb4ab;
+    background: rgba(255, 180, 171, 0.12);
+    color: #ffb4ab;
+}
+
+body.dark-mode .map-legend__pin,
+body.dark-mode .map-legend__line {
+    border-color: #0b1026;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+body.dark-mode .map-legend__pin--camp {
+    background: var(--magie);
+}
+
+body.dark-mode .map-legend__pin--golden {
+    background: var(--acccent);
+}
+
+body.dark-mode .map-legend__line {
+    background: var(--magie);
+}
+
+body.dark-mode #camp-map.leaflet-container {
+    background: #0b1026;
+}
+
+body.dark-mode #camp-map .leaflet-tile-pane {
+    filter: brightness(0.74) contrast(1.06) saturate(0.85);
+}
+
+/* Marqueurs personnalisés de la carte */
+.map-marker {
+    background: transparent;
+    border: 0;
+}
+
+.map-marker__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.map-marker__label {
+    display: block;
+    margin-bottom: 4px;
+    padding: 3px 7px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1b2430;
+    font-family: var(--font-corps);
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.map-marker__pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.32);
+}
+
+.map-marker__stem {
+    width: 2px;
+    height: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.map-marker--camp .map-marker__pin {
+    background: #8a6a00;
+}
+
+.map-marker--golden .map-marker__pin {
+    background: #147a70;
+}
+
+.map-marker--user .map-marker__pin {
+    background: #5a3f7a;
+    font-size: 0.9rem;
+}
+
+body.dark-mode .map-marker__label {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(20, 27, 58, 0.96);
+    color: #eaf0ff;
+}
+
+body.dark-mode .map-marker__pin {
+    border-color: #0b1026;
+}
+
+body.dark-mode .map-marker__stem {
+    background: #0b1026;
+}
+
+body.dark-mode .map-marker--camp .map-marker__pin {
+    background: #d4af37;
+    color: #0b1026;
+}
+
+body.dark-mode .map-marker--golden .map-marker__pin {
+    background: #3aafb9;
+    color: #0b1026;
+}
+
+body.dark-mode .map-marker--user .map-marker__pin {
+    background: #8faadc;
+    color: #0b1026;
+}
+
+/* Contrôles, popups et attribution Leaflet */
+#camp-map .leaflet-bar {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+#camp-map .leaflet-bar a {
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+    background: #ffffff;
+    color: #1b2430;
+}
+
+#camp-map .leaflet-bar a:hover,
+#camp-map .leaflet-bar a:focus {
+    background: #eef3f8;
+    color: #0f6b61;
+}
+
+#camp-map .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1b2430;
+    font-size: 0.68rem;
+    line-height: 1.4;
+}
+
+#camp-map .leaflet-control-attribution a {
+    color: #0f6b61;
+    text-decoration: underline;
+}
+
+#camp-map .leaflet-popup-content-wrapper,
+#camp-map .leaflet-popup-tip {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+#camp-map .leaflet-popup-content-wrapper {
+    border: 1px solid var(--color-border-soft);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+#camp-map .leaflet-popup-content {
+    margin: 16px 18px;
+    font-family: var(--font-corps);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+#camp-map .leaflet-popup-content strong {
+    color: var(--color-text);
+}
+
+#camp-map .leaflet-popup-content p {
+    margin: 0 0 8px;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+#camp-map .leaflet-popup-content p:last-child {
+    margin-bottom: 0;
+}
+
+#camp-map .leaflet-popup-content a {
+    color: var(--fondation-clair);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#camp-map a.leaflet-popup-close-button {
+    color: var(--color-text);
+}
+
+#camp-map .map-route-casing {
+    stroke: #ffffff !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#camp-map .map-route-line {
+    stroke: #8a6a00 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.dark-mode #camp-map .leaflet-bar {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode #camp-map .leaflet-bar a {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    background: #1c2550;
+    color: #eaf0ff;
+}
+
+body.dark-mode #camp-map .leaflet-bar a:hover,
+body.dark-mode #camp-map .leaflet-bar a:focus {
+    background: #253063;
+    color: #d4af37;
+}
+
+body.dark-mode #camp-map .leaflet-control-attribution {
+    background: rgba(5, 8, 10, 0.9);
+    color: #eaf0ff;
+}
+
+body.dark-mode #camp-map .leaflet-control-attribution a {
+    color: #7ee0d8;
+}
+
+body.dark-mode #camp-map .leaflet-popup-content a {
+    color: var(--magie);
+}
+
+body.dark-mode #camp-map .map-route-casing {
+    stroke: #0b1026 !important;
+}
+
+body.dark-mode #camp-map .map-route-line {
+    stroke: #f2c94c !important;
+}
+
+@media (max-width: 900px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .map-sidebar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: start;
+    }
+}
+
+@media (max-width: 700px) {
+    .map-locations {
+        grid-template-columns: 1fr;
+    }
+
+    .map-sidebar {
+        display: flex;
+    }
+
+    .camp-map {
+        height: 380px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-location {
+        padding: 16px;
+    }
+
+    .map-btn {
+        font-size: 0.88rem;
+    }
+
+    .map-hint {
+        font-size: 0.76rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-btn,
+    .map-marker__pin,
+    .map-legend__pin {
+        transition: none !important;
+    }
+
+    .map-btn:hover {
+        transform: none;
+    }
 }

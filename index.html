@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/index.css">
 
     <script src="js/main.js"></script>
+    <script src="js/map.js" defer></script>
 
     <meta property="og:title" content="L'Archipel des Étoiles | Camp Scout Noël 2026" />
     <meta property="og:description" content="Du 26 au 29 décembre 2026 à M'Batto Bouaké. L'Archipel des Étoiles : cinq branches, cinq îles, une seule constellation. Découvrez le camp, les rituels et les informations pratiques." />
@@ -28,6 +29,25 @@
 
 </head>
 <body class="scroll dark-mode">
+    <!-- C13 : bootstrap de thème synchrone, exécuté avant tout contenu visible.
+         Le thème sombre est la valeur par défaut ; ce script applique le choix
+         enregistré ou, à défaut, la préférence système avant le premier rendu. -->
+    <script>
+        (function () {
+            var choix = null;
+            try {
+                choix = localStorage.getItem('theme-archipel');
+            } catch (erreur) {
+                choix = null;
+            }
+
+            var systemeClair = window.matchMedia &&
+                window.matchMedia('(prefers-color-scheme: light)').matches;
+            var sombre = choix === 'sombre' || (choix !== 'clair' && !systemeClair);
+            document.body.classList.toggle('dark-mode', sombre);
+        })();
+    </script>
+    <a class="skip-link" href="#main">Aller au contenu</a>
     <header>
         <div class="nav-container">
             <div class="logo">
@@ -46,13 +66,26 @@
                     <li><a href="#programme">Programme</a></li>
                     <li><a href="#infos">Infos pratiques</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li><button id="theme-toggle" class="theme-btn" aria-label="Changer le thème">🌙</button></li>
+                    <li>
+                        <button id="theme-toggle" class="theme-btn" aria-label="Changer le thème" aria-pressed="true">🌙</button>
+                        <!-- C13/C11 : synchronise l'icône et aria-pressed dès que le bouton existe,
+                             avant le premier rendu. main.js reprend ensuite cette synchronisation. -->
+                        <script>
+                            (function () {
+                                var bouton = document.getElementById('theme-toggle');
+                                if (!bouton) return;
+                                var sombre = document.body.classList.contains('dark-mode');
+                                bouton.textContent = sombre ? '☀️' : '🌙';
+                                bouton.setAttribute('aria-pressed', sombre ? 'true' : 'false');
+                            })();
+                        </script>
+                    </li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
         <div class="banderole">
             <div class="hero-illustration" aria-hidden="true">
                 <img src="img/illustrations/hero-archipel.webp" alt="" width="1024" height="576" loading="eager" fetchpriority="high" onerror="this.parentElement.classList.add('is-missing')">
@@ -328,16 +361,20 @@
         <section id="infos">
             <h2><span aria-hidden="true">🧭</span> Infos pratiques</h2>
             <ul class="info-list info-grid">
-                <li><strong>Dates :</strong> du 26 au 29 décembre 2026 (4 jours).</li>
-                <li><strong>Lieu :</strong> M'Batto Bouaké.</li>
-                <li><strong>Participants :</strong> jusqu'à 100 jeunes de 4 à 21 ans.</li>
-                <li><strong>Organisateur :</strong> ASCCI — Région d'Abidjan — District de BTS — Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II.</li>
-                <li><strong>Participation financière :</strong></li>
-                <li class="tarif-item">10 000 FCFA — Adhésion scout payée.</li>
-                <li class="tarif-item">12 500 FCFA — Adhésion scout non payée.</li>
-                <li><strong>Kit du campeur :</strong> foulard du camp et diplôme de participation.</li>
-                <li><strong>Sécurité :</strong> activités et encadrement adaptés à chaque tranche d'âge, dans le respect des règles d'hygiène et de sécurité.</li>
-                <li><strong>Rassemblement :</strong> Terrain Golden de la Cité Performer A.</li>
+                <li><span class="info-grid__text"><strong>Dates :</strong> du 26 au 29 décembre 2026 (4 jours).</span></li>
+                <li><span class="info-grid__text"><strong>Lieu :</strong> M'Batto Bouaké.</span></li>
+                <li><span class="info-grid__text"><strong>Participants :</strong> jusqu'à 100 jeunes de 4 à 21 ans.</span></li>
+                <li><span class="info-grid__text"><strong>Organisateur :</strong> ASCCI — Région d'Abidjan — District de BTS — Groupe Scout de la Quasi-Paroisse Sacré-Cœur de Jésus d'Akandjé I &amp; II.</span></li>
+                <li class="info-finance">
+                    <strong>Participation financière :</strong>
+                    <div class="tarif-list">
+                        <span class="tarif-item">10 000 FCFA — Adhésion scout payée.</span>
+                        <span class="tarif-item">12 500 FCFA — Adhésion scout non payée.</span>
+                    </div>
+                </li>
+                <li><span class="info-grid__text"><strong>Kit du campeur :</strong> foulard du camp et diplôme de participation.</span></li>
+                <li><span class="info-grid__text"><strong>Sécurité :</strong> activités et encadrement adaptés à chaque tranche d'âge, dans le respect des règles d'hygiène et de sécurité.</span></li>
+                <li class="info-grid__wide"><span class="info-grid__text"><strong>Rassemblement :</strong> Terrain Golden de la Cité Performer A.</span></li>
             </ul>
         </section>
 
@@ -348,7 +385,7 @@
             <div class="file-list">
                 <a href="documents/2026/trousseau_2026.pdf" download class="file-card">
                     <div class="icon-wrapper bag">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
                     </div>
                     <div class="file-info">
                         <h3>Trousseau du campeur</h3>
@@ -358,7 +395,7 @@
 
                 <a href="documents/2026/fiche_sanitaire_2026.pdf" download class="file-card">
                     <div class="icon-wrapper health">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
                     </div>
                     <div class="file-info">
                         <h3>Fiche sanitaire</h3>
@@ -368,7 +405,7 @@
 
                 <a href="documents/2026/autorisation_parentale_2026.pdf" download class="file-card">
                     <div class="icon-wrapper sign">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
                     </div>
                     <div class="file-info">
                         <h3>Autorisation parentale</h3>
@@ -390,9 +427,70 @@
             </div>
         </section>
 
-        <section id="maps">
-            <h2><span aria-hidden="true">🗺️</span> Localisation</h2>
-            <p>Le camp se déroulera à M'Batto Bouaké. Point de rassemblement : Terrain Golden de la Cité Performer A. Les modalités d'accès seront communiquées par l'équipe d'organisation.</p>
+        <section id="maps" aria-labelledby="maps-title">
+            <h2 id="maps-title"><span aria-hidden="true">🗺️</span> Localisation</h2>
+            <p class="map-intro">Le camp se déroulera à M'Batto Bouaké. Le Terrain Golden, à la Cité Performer A., est uniquement le point de rassemblement avant le départ vers le camp. Les modalités d'accès seront communiquées par l'équipe d'organisation.</p>
+
+            <div class="map-locations">
+                <article class="map-location map-location--camp">
+                    <p class="map-location__eyebrow"><span aria-hidden="true">★</span> Destination principale</p>
+                    <h3>Camp scout 2026 — L'Archipel des Étoiles</h3>
+                    <p>M'Batto Bouaké, Côte d'Ivoire</p>
+                    <p class="map-coordinates"><span class="visually-hidden">Coordonnées : </span>5.350556, -3.795333</p>
+                    <a class="map-location__link" href="https://www.google.com/maps?q=5.350556,-3.795333" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le camp dans Google Maps (nouvel onglet)">Ouvrir dans Google Maps</a>
+                </article>
+
+                <article class="map-location map-location--golden">
+                    <p class="map-location__eyebrow"><span aria-hidden="true">●</span> Point de rassemblement</p>
+                    <h3>Terrain Golden — Cité Performer A.</h3>
+                    <p>Point de départ vers le camp. Le camp ne se déroule pas sur ce terrain.</p>
+                    <p class="map-coordinates"><span class="visually-hidden">Coordonnées : </span>5.396861, -3.895778</p>
+                    <a class="map-location__link" href="https://www.google.com/maps?q=5.396861,-3.895778" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le Terrain Golden dans Google Maps (nouvel onglet)">Ouvrir dans Google Maps</a>
+                </article>
+            </div>
+
+            <div class="map-layout">
+                <div class="map-visual">
+                    <div id="camp-map" class="camp-map" role="region" aria-label="Carte interactive du camp et du Terrain Golden">
+                        <div id="map-loading" class="map-loading">
+                            <p><strong>Carte interactive</strong></p>
+                            <p>La carte se charge à l'approche de cette section. Sans JavaScript, utilisez les coordonnées et les liens Google Maps ci-dessus.</p>
+                        </div>
+                    </div>
+                    <p class="map-hint" id="map-hint">Carte interactive : cliquez sur un marqueur ou utilisez le clavier pour explorer. Le zoom à la molette est désactivé pour préserver le défilement de la page.</p>
+                </div>
+
+                <aside class="map-sidebar" aria-label="Légende et actions de localisation">
+                    <div class="map-legend">
+                        <h3>Légende</h3>
+                        <ul>
+                            <li><span class="map-legend__pin map-legend__pin--camp" aria-hidden="true"></span><span><strong>Camp</strong> — destination principale</span></li>
+                            <li><span class="map-legend__pin map-legend__pin--golden" aria-hidden="true"></span><span><strong>Terrain Golden</strong> — point de rassemblement et de départ</span></li>
+                            <li id="map-route-legend"><span class="map-legend__line" aria-hidden="true"></span><span><strong>Tracé routier indicatif</strong> — environ 14,6 km</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="map-actions">
+                        <button type="button" class="map-btn map-btn--secondary" id="toggle-route" aria-controls="camp-map" aria-pressed="true" hidden>Masquer le tracé</button>
+                        <a class="map-btn" id="directions-camp" href="https://www.google.com/maps/dir/?api=1&amp;destination=5.350556,-3.795333&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Itinéraire vers le camp<span class="visually-hidden"> (Google Maps, nouvel onglet)</span></a>
+                        <a class="map-btn map-btn--secondary" id="directions-golden" href="https://www.google.com/maps/dir/?api=1&amp;origin=5.396861,-3.895778&amp;destination=5.350556,-3.795333&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Trajet Terrain Golden → camp<span class="visually-hidden"> (Google Maps, nouvel onglet)</span></a>
+                        <button type="button" class="map-btn map-btn--locate" id="locate-user" aria-describedby="map-locate-help" hidden>Me localiser</button>
+                        <p id="map-locate-help" class="map-help" hidden>La géolocalisation ne démarre qu'après votre clic. Votre position n'est ni enregistrée ni envoyée automatiquement à un service de routage.</p>
+                        <p id="map-status" class="map-status" role="status" aria-live="polite"></p>
+                        <div id="map-user-route" class="map-user-route" hidden>
+                            <p>Position trouvée. Vous pouvez ouvrir votre itinéraire vers le camp dans Google Maps.</p>
+                            <a id="map-user-route-link" class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=5.350556,-3.795333&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Ouvrir mon itinéraire vers le camp<span class="visually-hidden"> (Google Maps, nouvel onglet)</span></a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="map-route-note" role="note">
+                <p><strong>Tracé indicatif, à confirmer sur le terrain. Pour la navigation, utilisez Google Maps.</strong></p>
+                <p id="map-route-details">Distance indicative : environ 14,6 km. Tracé calculé le 2 décembre 2026 à partir des données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> (licence ODbL) avec OSRM. Aucune durée de trajet n'est affichée.</p>
+            </div>
+
+            <p class="map-privacy"><strong>Confidentialité :</strong> la carte est chargée uniquement à l'approche de cette section. Les tuiles cartographiques sont demandées directement à OpenStreetMap, qui reçoit l'adresse IP et les informations techniques de votre navigateur. Aucune position n'est demandée automatiquement : le bouton « Me localiser » n'utilise la géolocalisation qu'après votre clic, et la position reste dans votre navigateur. Les liens d'itinéraire ouvrent Google Maps dans un nouvel onglet.</p>
         </section>
     </main>
 
@@ -405,6 +503,7 @@
                 <a href="#iles">Les îles</a>
                 <a href="#programme">Programme</a>
                 <a href="#infos">Infos pratiques</a>
+                <a href="#maps">Localisation</a>
                 <a href="#documents">Documents</a>
                 <a href="#contact">Contact</a>
             </nav>
