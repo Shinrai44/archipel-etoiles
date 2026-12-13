@@ -1,0 +1,12 @@
+# D8-B / P3-04: serve extensionless LICENSE as plain text.
+# Rule limited to /LICENSE; no other resource or header is affected.
+/LICENSE
+  Content-Type: text/plain; charset=utf-8
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), fullscreen=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-lDwf4gwA+VHrpdlSB7WrZHB4d4qeKJel/K1VQM/uu5s=' 'sha256-EIU5wKXxlEADzzphupmFplLu6woG3qAYrOi0WNo1sKM='; script-src-attr 'unsafe-hashes' 'sha256-88V0n2+sCWHPAscyEhz1QpXOTLrxibwMGB9Ra+/maPs='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; media-src 'none'

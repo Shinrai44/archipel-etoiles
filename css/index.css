@@ -1,5 +1,6 @@
-/* --- 1. IMPORTS & VARIABLES --- */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+/* --- 1. VARIABLES --- */
+/* Les polices Google Fonts sont chargées une seule fois, par le <link> de
+   index.html et de 404.html (P3-09) : plus d'@import redondant ici. */
 
 :root {
     /* Palette L'Archipel Céleste — thème clair */
@@ -1665,8 +1666,9 @@ body:not(.dark-mode) .banderole .btn:focus-visible {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-border-soft);
     border-radius: 16px;
-    padding: 24px;
-    text-align: center;
+    padding: clamp(16px, 4vw, 28px);
+    max-width: 680px;
+    margin-inline: auto;
 }
 
 #maps .map-intro {
@@ -2157,6 +2159,95 @@ footer {
 .contact-list a {
     color: var(--fondation-clair);
     text-decoration: underline;
+}
+
+.contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.contact-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 12px;
+    line-height: 1.4;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Numéro de téléphone en "bouton" (cible tactile ≥ 44px) */
+.contact-list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--fondation-clair);
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: underline;          /* garde le fix link-in-text-block */
+    text-underline-offset: 3px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-list a:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.contact-list a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.contact-name {
+    flex: 1 1 200px;
+    min-width: 0;                 /* autorise la colonne à se réduire sous 320 px */
+    overflow-wrap: break-word;    /* noms longs : coupure seulement si nécessaire */
+}
+.contact-name strong { display: block; font-size: 1.05em; }
+
+/* Mobile : empilement, bouton pleine largeur */
+@media (max-width: 480px) {
+    .contact-list li {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .contact-list a {
+        width: 100%;
+        max-width: 100%;
+        /* À 320 px avec texte à 200 %, le numéro doit pouvoir passer sur
+           deux lignes au lieu de déborder du bloc. */
+        white-space: normal;
+        line-height: 1.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-list li,
+    .contact-list a {
+        transition: none;
+    }
+
+    .contact-list li:hover {
+        transform: none;
+    }
 }
 
 /* --- PHASE 3 : CARTE INTERACTIVE ET LOCALISATION --- */
@@ -2905,5 +2996,80 @@ body.dark-mode #camp-map .map-route-line {
 
     .map-btn:hover {
         transform: none;
+    }
+}
+
+/* --- D8-D / P3-01 : header robuste au zoom texte et aux petits écrans ---
+   La hauteur fixe du header et l'absence de retour à la ligne provoquaient
+   un débordement horizontal au zoom texte 200 % (jusqu'à 445 px à 1025 px)
+   et un débordement vertical du logo et du burger sur mobile. La hauteur
+   devient adaptative, les liens peuvent passer à la ligne sur desktop et
+   le défilement vers les ancres tient compte de la hauteur réelle du header. */
+.nav-container {
+    height: auto;
+    min-height: 64px;
+}
+
+.logo span {
+    line-height: 1.15;
+}
+
+.burger-menu,
+.theme-btn {
+    line-height: 1;
+}
+
+@media (min-width: 1025px) {
+    .nav-container {
+        min-height: 70px;
+    }
+}
+
+@media (min-width: 769px) {
+    .nav-container {
+        flex-wrap: wrap;
+        column-gap: 16px;
+        padding-block: 8px;
+    }
+
+    .logo {
+        flex: 0 0 auto;
+    }
+
+    .logo span {
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        row-gap: 8px;
+    }
+
+    .nav-links a {
+        line-height: 1.2;
+    }
+
+    html {
+        scroll-padding-top: max(100px, 6rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        padding-block: 6px;
+    }
+
+    html {
+        scroll-padding-top: max(100px, 3.5rem);
+    }
+}
+
+/* Largeur extrême (320 px physiques à 200 % de zoom page) : le texte de
+   marque est redondant avec l'alternative de l'image et est masqué pour
+   laisser la place au logo et au bouton de menu. */
+@media (max-width: 260px) {
+    .logo span {
+        display: none;
     }
 }

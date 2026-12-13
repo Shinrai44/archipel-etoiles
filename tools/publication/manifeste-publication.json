@@ -1,0 +1,301 @@
+{
+  "project": "L'Archipel des Étoiles — Camp scout 2026",
+  "role": "Liste blanche de publication Cloudflare Pages",
+  "version": 1,
+  "expected_counts": {
+    "A": 26,
+    "B": 14,
+    "C": 8
+  },
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "category": "A",
+      "path": "index.html",
+      "size": 34917,
+      "sha256": "09726ea43dba27e51075c6bac7e6db3092762d352899ac287a2cd4889de8a7f4"
+    },
+    {
+      "category": "A",
+      "path": "404.html",
+      "size": 1361,
+      "sha256": "4f0338d13012b7b412f2529c52a5b5ba9b44e6eac44cbef53415cd0585524e82"
+    },
+    {
+      "category": "A",
+      "path": "_headers",
+      "size": 1028,
+      "sha256": "ae189169a87d59e2aa56d12645a41911f88bc560d6aaed569d9455948c457ec1"
+    },
+    {
+      "category": "A",
+      "path": "LICENSE",
+      "size": 1065,
+      "sha256": "1445005f723b6065c9e587a92e69e37b22437ad09ee8063f1c82bd3ba81f3b94"
+    },
+    {
+      "category": "A",
+      "path": "robots.txt",
+      "size": 79,
+      "sha256": "ca4ff76231b50761aec99abc7520b5e3c1ade8a775bf8c85f8673865edda8c5e"
+    },
+    {
+      "category": "A",
+      "path": "sitemap.xml",
+      "size": 177,
+      "sha256": "33180c376d19128901e424782109e73d0eabaea2906c804e9d8c9d6e16abdd8a"
+    },
+    {
+      "category": "A",
+      "path": "css/index.css",
+      "size": 73694,
+      "sha256": "76af931dee85610d332997d37e679d343bdaafa4fc5963187107f1830520b0ff"
+    },
+    {
+      "category": "A",
+      "path": "js/main.js",
+      "size": 7803,
+      "sha256": "1e48c556a6c2facfe65f9ee0db82e626e57537ebea1f385ccdf756e518be6520"
+    },
+    {
+      "category": "A",
+      "path": "js/map.js",
+      "size": 40317,
+      "sha256": "a93348036dba445742b0573024751e44ca223e0c6de4a468ce1f331870deaf97"
+    },
+    {
+      "category": "A",
+      "path": "data/route-terrain-golden-camp.geojson",
+      "size": 9777,
+      "sha256": "7514b9e2f1c89e34aeb0e4c200e49e44d9a38945dcd7f82f2b8c65605a747158"
+    },
+    {
+      "category": "A",
+      "path": "img/favicon.png",
+      "size": 3114,
+      "sha256": "fa79a09499d93fcc0148d70fde19ffb6400bdab5674b775bfd9e1d9024993df0"
+    },
+    {
+      "category": "A",
+      "path": "img/apple-touch-icon.png",
+      "size": 45037,
+      "sha256": "4c95311e4fbd1d0ce782882aad75d787a605ea0211585636acd88e318b2210a7"
+    },
+    {
+      "category": "A",
+      "path": "img/og-image.jpg",
+      "size": 54221,
+      "sha256": "1f0d5fac6366790c0563cb4a26ec72ba8fc09fcbe2d4fab1c7f557c3df88b36a"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/bethleem.webp",
+      "size": 224570,
+      "sha256": "c16aaeb255358a350e7b5a5a374d353fbadc6715949147e50930360b60c2386e"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/hero-archipel.webp",
+      "size": 42472,
+      "sha256": "462e908f2b48dd405e068c194b975053b1bd466071f4c0f32406799fdeee98c7"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/ile-aurore.webp",
+      "size": 64886,
+      "sha256": "8d7b47096f666976e5d7006689910370bf5c6db21419dca2a808dcacda95e966"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/ile-eclat.webp",
+      "size": 96496,
+      "sha256": "d1ffeb0fe1a4f7096802421e308c0e4103a79e91b4e9b1693cdc127dba3dcbad"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/ile-esperance.webp",
+      "size": 189008,
+      "sha256": "e81467e2931aad31c766c1a832a6f15f34b291a3d3d6600e76681acc1c0f3731"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/ile-flambeau.webp",
+      "size": 60728,
+      "sha256": "790475f890fa156b4c87e2ab1cb42d8bc153f988a89925a03f7a1018b5b7082f"
+    },
+    {
+      "category": "A",
+      "path": "img/illustrations/ile-vaillance.webp",
+      "size": 71650,
+      "sha256": "867719217638b9d1b376a8ed6f41433783e9c1d31a58154b6491b9aa9ed83815"
+    },
+    {
+      "category": "A",
+      "path": "public/images/logo-black-starfish.png",
+      "size": 21023,
+      "sha256": "176017b7d4eaf22390ef3a6b69dc91f5b70bee6d945109eccea837d96987daa2"
+    },
+    {
+      "category": "A",
+      "path": "documents/2026/autorisation_parentale_2026.pdf",
+      "size": 773102,
+      "sha256": "ccfc8c5448e5ed4c656a32e8a8b2fa137ae2419fa5106cb5f96090ac2e0ea99f"
+    },
+    {
+      "category": "A",
+      "path": "documents/2026/fiche_sanitaire_2026.pdf",
+      "size": 4393609,
+      "sha256": "6f8322565c49d19389fac2104a500c906a0eda6e3c4a1f5fa61d32f192d80f2e"
+    },
+    {
+      "category": "A",
+      "path": "documents/2026/trousseau_2026.pdf",
+      "size": 464444,
+      "sha256": "6deff90a1c8af1a0e156a57d2e4f1806537171cae6fec342574367598c2d9a7e"
+    },
+    {
+      "category": "A",
+      "path": "vendor/leaflet/1.9.4/leaflet.css",
+      "size": 14806,
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+    },
+    {
+      "category": "A",
+      "path": "vendor/leaflet/1.9.4/leaflet.js",
+      "size": 147552,
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    {
+      "category": "B",
+      "path": "docs/fiche_sanitaire.pdf",
+      "size": 4162022,
+      "sha256": "4a9a97b90d84548bb2c251bad9f4de110790bc42014df0a7db44231bb19f0900"
+    },
+    {
+      "category": "B",
+      "path": "docs/trousseau.pdf.pdf",
+      "size": 711504,
+      "sha256": "198cab1c0320633361a9417307a55b61a7a8d1e9826e2e74544725c9226bd82f"
+    },
+    {
+      "category": "B",
+      "path": "docs/autorisation.pdf",
+      "size": 366900,
+      "sha256": "50a3cb9ea5b8b55f19fed9d586ba30037fb4ca98f11bbb560530c5c35b490fe4"
+    },
+    {
+      "category": "B",
+      "path": "docs/Document de Référence Consolidé — L'Archipel des Étoiles.pdf",
+      "size": 1249188,
+      "sha256": "a4c5fa667e35f5b11d9510d2ea69a3ad25ed14a726ba13bf35535c5a8b0e5f90"
+    },
+    {
+      "category": "B",
+      "path": "css/carousel.css",
+      "size": 2915,
+      "sha256": "be5a6d2e4ee0c30343a4051c905036e4edb963fbf536ad8bdb3d787b08333a97"
+    },
+    {
+      "category": "B",
+      "path": "img/bsf.png",
+      "size": 33069,
+      "sha256": "55683a6e547acf0547105d567bc15f697f499bea807e46e607f835179684b5e2"
+    },
+    {
+      "category": "B",
+      "path": "img/bts-logo.jpg",
+      "size": 17450,
+      "sha256": "18f6bdc348705d5e989f69b14b8133d88fbd25916ea3014803d3f6c0aaf23108"
+    },
+    {
+      "category": "B",
+      "path": "img/img1.jpg",
+      "size": 1203638,
+      "sha256": "c45258bbda656784189ecd1e361b9063c475c9c6805dd9bd36be27a3e53fe0dd"
+    },
+    {
+      "category": "B",
+      "path": "img/img2.jpg",
+      "size": 605841,
+      "sha256": "e3de42549a59bdb852adcee1c092dc2e8c1c656ab232b4544d29330510181508"
+    },
+    {
+      "category": "B",
+      "path": "img/img3.jpg",
+      "size": 478396,
+      "sha256": "aef5485d333220e24596fafaab6453faf59325b6b0df36c9062a76a7ba1dde0a"
+    },
+    {
+      "category": "B",
+      "path": "img/img4.jpg",
+      "size": 481134,
+      "sha256": "d44754bbf223878cb62c1a081e447f6f5158bc0512b23bb403132b1153850c34"
+    },
+    {
+      "category": "B",
+      "path": "img/img5.jpg",
+      "size": 387525,
+      "sha256": "d19635ae5ca1f2fd5bbac2e2972373ab76f1e2421a0a05e684314e3cfaf9751f"
+    },
+    {
+      "category": "B",
+      "path": "img/img6.jpg",
+      "size": 205145,
+      "sha256": "c1f0c8b63478caaa97098096597b08fe95b1c3e5e6fa23cb31d3d7c8f579ebdb"
+    },
+    {
+      "category": "B",
+      "path": "img/scout-ci.png",
+      "size": 12060,
+      "sha256": "9750fe76bb510cec77d666834b7f1ba6b1370527b9c36cfe71ce8b540175d449"
+    },
+    {
+      "category": "C",
+      "path": "README.md",
+      "size": 1430,
+      "sha256": "d3774dee3518470db70c011d140b4de326343c5171c5ea0787bfa47e5ffec484"
+    },
+    {
+      "category": "C",
+      "path": ".gitignore",
+      "size": 225,
+      "sha256": "c05b0eb512bc03dd16de68598118ee495d28a82971438667e2a6c7f407288a7e"
+    },
+    {
+      "category": "C",
+      "path": "documents/2026/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "category": "C",
+      "path": "public/documents/2026/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "category": "C",
+      "path": "vendor/leaflet/1.9.4/README.md",
+      "size": 532,
+      "sha256": "79ecf0c93221ecdce64d3ec6e7a601f4567200fdd3a54bb4783086b0068f3b26"
+    },
+    {
+      "category": "C",
+      "path": "vendor/leaflet/1.9.4/LICENSE",
+      "size": 1395,
+      "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    {
+      "category": "C",
+      "path": "img/logo.png",
+      "size": 4233959,
+      "sha256": "3b43a20fdaa034faa44718d3606821a31d948091af73e66cde6d98f855ff3db7"
+    },
+    {
+      "category": "C",
+      "path": "img/fivestar.png",
+      "size": 6930031,
+      "sha256": "15eb6c8969d02015655d329232e8fb73f603c05f49ed633a3fb3df50ff3bac21"
+    }
+  ]
+}
